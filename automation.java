@@ -1,5 +1,3 @@
 void main(String[] args) {
-    System.out.println("Hello for automation testing");
-    System.out.println("hello");
-
+    System.out.println("First automation test");
 }
