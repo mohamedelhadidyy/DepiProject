@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AwesomeQA Smoke Suite" verbose="1" parallel="none">
+
+    <listeners>
+        <listener class-name="com.awesomeqa.utils.TestListener"/>
+    </listeners>
+
+    <test name="AwesomeQA Smoke Tests">
+        <classes>
+            <class name="com.awesomeqa.tests.login.TC_01_ValidAndInvalidLoginTest"/>
+            <class name="com.awesomeqa.tests.search.TC_N17_SearchExistingProductTest"/>
+            <class name="com.awesomeqa.tests.currency.TC_02_CurrencyToggleTest"/>
+            <class name="com.awesomeqa.tests.sortingpagination.TC_N10_SortByPriceTest"/>
+            <class name="com.awesomeqa.tests.sortingpagination.TC_N24_ItemsPerPageTest"/>
+            <class name="com.awesomeqa.tests.wishlist.TC_N08_AddToWishlistTest"/>
+            <class name="com.awesomeqa.tests.shoppingcart.TC_N19_AddTwoProductsTest"/>
+            <class name="com.awesomeqa.tests.addressbook.TC_08_AddDeliveryAddressTest"/>
+            <class name="com.awesomeqa.tests.contactus.TC_07_ContactUsTest"/>
+        </classes>
+    </test>
+</suite>

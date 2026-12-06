@@ -1,1 +1,8 @@
 target/
+allure-results/
+allure-report/
+.allure/
+test-output/
+screenshots/
+.idea/
+*.iml
