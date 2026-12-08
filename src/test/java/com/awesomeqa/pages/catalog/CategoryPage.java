@@ -185,7 +185,7 @@ public class CategoryPage extends BasePage {
     }
 
     public ProductPage openProduct(String productName) {
-        click(By.xpath("//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='" + productName + "']]//h4/a"));
+        visible(card(productName)).findElement(By.cssSelector("h4 a")).click();
         return new ProductPage();
     }
 

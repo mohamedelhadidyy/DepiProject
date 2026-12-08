@@ -27,10 +27,14 @@ public class HomePage extends BasePage {
         return this;
     }
 
-    private By subMenuItems(String parent) {
-        return By.xpath("//nav[@id='menu']//li[contains(@class,'dropdown')]"
+    private String dropdownPrefix(String parent) {
+        return "//nav[@id='menu']//li[contains(@class,'dropdown')]"
                 + "[a[normalize-space()='" + parent + "']]"
-                + "//div[contains(@class,'dropdown-menu')]//a");
+                + "//div[contains(@class,'dropdown-menu')]";
+    }
+
+    private By subMenuItems(String parent) {
+        return By.xpath(dropdownPrefix(parent) + "//a");
     }
 
     public List<String> visibleSubMenuItems(String parent) {
@@ -54,9 +58,7 @@ public class HomePage extends BasePage {
 
     public CategoryPage clickSubCategory(String parent, String child) {
         hoverMainCategory(parent);
-        click(By.xpath("//nav[@id='menu']//li[contains(@class,'dropdown')]"
-                + "[a[normalize-space()='" + parent + "']]"
-                + "//div[contains(@class,'dropdown-menu')]//a[contains(normalize-space(),'" + child + "')]"));
+        click(By.xpath(dropdownPrefix(parent) + "//a[contains(normalize-space(),'" + child + "')]"));
         return new CategoryPage();
     }
 
