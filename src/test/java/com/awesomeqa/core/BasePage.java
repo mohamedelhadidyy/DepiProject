@@ -89,11 +89,7 @@ public abstract class BasePage {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
-    protected WebElement present(By locator) {
-        return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
-    }
-
-    protected WebElement clickable(By locator) {
+    private WebElement clickable(By locator) {
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
@@ -111,22 +107,6 @@ public abstract class BasePage {
         return visible(locator).getText().trim();
     }
 
-    protected String value(By locator) {
-        return visible(locator).getAttribute("value");
-    }
-
-    protected boolean isVisible(By locator) {
-        try {
-            return visible(locator).isDisplayed();
-        } catch (TimeoutException | NoSuchElementException exception) {
-            return false;
-        }
-    }
-
-    protected List<WebElement> all(By locator) {
-        return wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(locator));
-    }
-
     /**
      * Finds all current matches without waiting. Useful when an empty result is a valid outcome.
      */
@@ -142,10 +122,6 @@ public abstract class BasePage {
         executeScript("arguments[0].click();", visible(locator));
     }
 
-    protected void scrollTo(By locator) {
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", visible(locator));
-    }
-
     protected void selectByText(By locator, String visibleText) {
         new Select(visible(locator)).selectByVisibleText(visibleText);
     }
@@ -156,16 +132,6 @@ public abstract class BasePage {
 
     protected void waitForText(By locator, String fragment) {
         wait.until(ExpectedConditions.textToBePresentInElementLocated(locator, fragment));
-    }
-
-    protected void waitForTextToAppear(By locator, String fragment) {
-        wait.until(driver -> {
-            try {
-                return driver.findElement(locator).getText().contains(fragment);
-            } catch (NoSuchElementException | StaleElementReferenceException exception) {
-                return false;
-            }
-        });
     }
 
     /**

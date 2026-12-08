@@ -44,10 +44,6 @@ public class HomePage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    public boolean isSubCategoryVisible(String parent, String child) {
-        return visibleSubMenuItems(parent).stream().anyMatch(item -> item.contains(child));
-    }
-
     public CategoryPage clickMainCategory(String name) {
         // Top-level menu links carry Bootstrap's data-toggle="dropdown", which cancels the click. Navigate
         // to the link target directly so the category page actually loads.

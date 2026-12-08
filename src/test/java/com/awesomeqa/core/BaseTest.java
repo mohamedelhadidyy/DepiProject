@@ -3,7 +3,6 @@ package com.awesomeqa.core;
 import io.qameta.allure.Allure;
 import io.qameta.allure.AttachmentOptions;
 import com.awesomeqa.data.TestData;
-import com.awesomeqa.pages.account.LoginPage;
 import com.awesomeqa.pages.account.RegisterPage;
 import com.awesomeqa.utils.ScreenshotUtils;
 import org.testng.ITestResult;
@@ -40,11 +39,4 @@ public abstract class BaseTest {
         new RegisterPage().open().register(user);
     }
 
-    protected void loginAsRegisteredUser() {
-        if (user == null) {
-            registerNewUser();
-            return;
-        }
-        new LoginPage().open().login(user.email(), user.password());
-    }
 }

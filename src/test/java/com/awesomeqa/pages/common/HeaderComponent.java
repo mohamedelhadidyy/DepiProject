@@ -9,21 +9,15 @@ public class HeaderComponent extends BasePage {
 
     private final By searchInput = By.cssSelector("#search input[name='search']");
     private final By searchButton = By.cssSelector("#search button");
-    private final By cartTotal = By.id("cart-total");
     private final By wishlistTotal = By.id("wishlist-total");
     private final By currencyToggle = By.cssSelector("#form-currency button.dropdown-toggle");
     private final By currencySymbol = By.cssSelector("#form-currency strong");
     private final By myAccountToggle = By.cssSelector("#top-links li.dropdown > a[title='My Account']");
     private final By logoutLink = By.cssSelector("a[href*='route=account/logout']");
-    private final By cartLink = By.cssSelector("#cart a[href*='route=checkout/cart']");
 
     public void search(String term) {
         type(searchInput, term);
         click(searchButton);
-    }
-
-    public String cartTotalText() {
-        return text(cartTotal);
     }
 
     public String wishlistText() {
@@ -65,10 +59,5 @@ public class HeaderComponent extends BasePage {
     public void goToWishlist() {
         jsClick(wishlistTotal);
         waitForUrlContains("route=account/wishlist");
-    }
-
-    public void goToCart() {
-        click(cartLink);
-        waitForUrlContains("route=checkout/cart");
     }
 }

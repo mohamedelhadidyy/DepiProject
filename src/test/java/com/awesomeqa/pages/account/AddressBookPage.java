@@ -68,10 +68,6 @@ public class AddressBookPage extends BasePage {
         return this;
     }
 
-    public String success() {
-        return successAlert();
-    }
-
     public String addressText() {
         return contentText();
     }
