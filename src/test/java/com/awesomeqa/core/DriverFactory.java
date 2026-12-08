@@ -45,7 +45,7 @@ public final class DriverFactory {
         }
 
         String browser = ConfigReader.get("browser", "chrome").toLowerCase(Locale.ROOT);
-        boolean headless = Boolean.parseBoolean(ConfigReader.get("headless", "true"));
+        boolean headless = Boolean.parseBoolean(ConfigReader.get("headless", "false"));
 
         switch (browser) {
             case "chrome" -> initChrome(headless);
@@ -62,6 +62,9 @@ public final class DriverFactory {
 
         ChromeDriverService service = ChromeDriverService.createDefaultService();
         ChromeDriver driver = new ChromeDriver(service, options);
+        if (!headless) {
+            driver.manage().window().maximize();
+        }
         driver.executeCdpCommand("Page.addScriptToEvaluateOnNewDocument", Map.of("source", STEALTH_SCRIPT));
         configureTimeouts(driver);
 
@@ -73,12 +76,13 @@ public final class DriverFactory {
     private static ChromeOptions buildChromeOptions(boolean headless, Path profile) {
         ChromeOptions options = new ChromeOptions();
         if (headless) {
-            options.addArguments("--headless=new");
+            options.addArguments("--headless=new", "--window-size=1440,1000");
+        } else {
+            options.addArguments("--start-maximized");
         }
         // awesomeqa.com loads many images and third-party resources. Eager loading returns as soon as the
         // DOM is ready so a slow sub-resource cannot stall the whole test.
         options.setPageLoadStrategy(PageLoadStrategy.EAGER);
-        options.addArguments("--window-size=1440,1000");
         options.addArguments("--disable-gpu");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
@@ -102,6 +106,9 @@ public final class DriverFactory {
 
         EdgeDriverService service = EdgeDriverService.createDefaultService();
         EdgeDriver driver = new EdgeDriver(service, options);
+        if (!headless) {
+            driver.manage().window().maximize();
+        }
         driver.executeCdpCommand("Page.addScriptToEvaluateOnNewDocument", Map.of("source", STEALTH_SCRIPT));
         configureTimeouts(driver);
 
@@ -113,10 +120,11 @@ public final class DriverFactory {
     private static EdgeOptions buildEdgeOptions(boolean headless, Path profile) {
         EdgeOptions options = new EdgeOptions();
         if (headless) {
-            options.addArguments("--headless=new");
+            options.addArguments("--headless=new", "--window-size=1440,1000");
+        } else {
+            options.addArguments("--start-maximized");
         }
         options.setPageLoadStrategy(PageLoadStrategy.EAGER);
-        options.addArguments("--window-size=1440,1000");
         options.addArguments("--disable-gpu");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
@@ -135,7 +143,11 @@ public final class DriverFactory {
 
         GeckoDriverService service = GeckoDriverService.createDefaultService();
         FirefoxDriver driver = new FirefoxDriver(service, options);
-        driver.manage().window().setSize(new Dimension(1440, 1000));
+        if (headless) {
+            driver.manage().window().setSize(new Dimension(1440, 1000));
+        } else {
+            driver.manage().window().maximize();
+        }
         configureTimeouts(driver);
 
         DRIVER.set(driver);
@@ -145,18 +157,19 @@ public final class DriverFactory {
     private static FirefoxOptions buildFirefoxOptions(boolean headless) {
         FirefoxOptions options = new FirefoxOptions();
         if (headless) {
-            options.addArguments("-headless");
+            options.addArguments("-headless", "--width=1440", "--height=1000");
         }
         options.setPageLoadStrategy(PageLoadStrategy.EAGER);
-        options.addArguments("--width=1440", "--height=1000");
         options.addPreference("dom.webdriver.enabled", false);
         options.addPreference("useAutomationExtension", false);
         return options;
     }
 
     private static void configureTimeouts(WebDriver driver) {
+        // Explicit waits are used throughout; a non-zero implicit wait would stack with them.
         driver.manage().timeouts().implicitlyWait(Duration.ZERO);
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(45));
+        long timeout = Long.parseLong(ConfigReader.get("timeout", "45"));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(timeout));
     }
 
     public static WebDriver get() {

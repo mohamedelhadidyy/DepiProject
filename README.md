@@ -40,10 +40,11 @@ Runtime settings live in `src/test/resources/config.properties`:
 | --- | --- | --- |
 | `baseUrl` | `https://awesomeqa.com/ui/` | Application under test |
 | `browser` | `chrome` | Browser to run (`chrome`, `edge`, or `firefox`) |
-| `headless` | `true` | Run Chrome without a visible window |
+| `headless` | `false` | Run without a visible window (set `true` for CI) |
 | `timeout` | `45` | Explicit-wait timeout in seconds |
 
-Set `headless=false` to watch the run locally.
+Tests launch a visible, maximized browser by default. Pass `-Dheadless=true` (or set `headless=true` in
+`config.properties`) for CI or headless machines.
 
 ## Running the Tests
 
@@ -57,6 +58,10 @@ mvn test -DsuiteXmlFile=testng-smoke.xml
 # Cross-browser execution (chrome, edge, or firefox)
 mvn test -Dbrowser=edge -DsuiteXmlFile=testng-smoke.xml
 mvn test -Dbrowser=firefox -DsuiteXmlFile=testng-smoke.xml
+
+# Headless execution (visible browser is the default)
+mvn test -Dheadless=true
+mvn test -Dbrowser=edge -Dheadless=true -DsuiteXmlFile=testng-smoke.xml
 
 # Defect triage: known-defect tests execute; manual cases still skip
 mvn test -Pfull
