@@ -60,7 +60,7 @@ public class CartPage extends BasePage {
         WebElement input = row.findElement(By.cssSelector("input[name^='quantity']"));
         input.clear();
         input.sendKeys(quantity);
-        row.findElement(By.cssSelector("button[title='Update']")).click();
+        row.findElement(By.cssSelector("button[type='submit']")).click();
         waitForCartUpdate();
         return this;
     }
