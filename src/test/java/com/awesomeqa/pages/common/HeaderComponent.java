@@ -63,7 +63,7 @@ public class HeaderComponent extends BasePage {
     }
 
     public void goToWishlist() {
-        click(wishlistTotal);
+        jsClick(wishlistTotal);
         waitForUrlContains("route=account/wishlist");
     }
 

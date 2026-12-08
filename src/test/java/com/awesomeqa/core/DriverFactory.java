@@ -1,11 +1,19 @@
 package com.awesomeqa.core;
 
 import com.awesomeqa.config.ConfigReader;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeDriverService;
+import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.firefox.GeckoDriverService;
+import org.openqa.selenium.remote.service.DriverService;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -21,8 +29,11 @@ import java.util.stream.Stream;
 
 public final class DriverFactory {
 
+    private static final String STEALTH_SCRIPT =
+            "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});";
+
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
-    private static final ThreadLocal<ChromeDriverService> SERVICE = new ThreadLocal<>();
+    private static final ThreadLocal<DriverService> SERVICE = new ThreadLocal<>();
     private static final ThreadLocal<Path> PROFILE = new ThreadLocal<>();
 
     private DriverFactory() {
@@ -33,10 +44,23 @@ public final class DriverFactory {
             return;
         }
 
-        Path profile = createProfileDirectory();
+        String browser = ConfigReader.get("browser", "chrome").toLowerCase(Locale.ROOT);
+        boolean headless = Boolean.parseBoolean(ConfigReader.get("headless", "true"));
+
+        switch (browser) {
+            case "chrome" -> initChrome(headless);
+            case "edge" -> initEdge(headless);
+            case "firefox" -> initFirefox(headless);
+            default -> throw new IllegalArgumentException(
+                    "Unsupported browser: '" + browser + "'. Supported browsers: chrome, edge, firefox");
+        }
+    }
+
+    private static void initChrome(boolean headless) {
+        Path profile = createProfileDirectory("awesomeqa-chrome-");
 
         ChromeOptions options = new ChromeOptions();
-        if (Boolean.parseBoolean(ConfigReader.get("headless", "true"))) {
+        if (headless) {
             options.addArguments("--headless=new");
         }
         // awesomeqa.com loads many images and third-party resources. Eager loading returns as soon as the
@@ -48,7 +72,7 @@ public final class DriverFactory {
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--remote-allow-origins=*");
         options.addArguments("--incognito");
-        // A unique, known profile directory lets teardown identify and kill only this driver's Chrome
+        // A unique, known profile directory lets teardown identify and kill only this driver's browser
         // processes if quit() ever hangs on a wedged renderer.
         options.addArguments("--user-data-dir=" + profile.toAbsolutePath());
 
@@ -60,13 +84,66 @@ public final class DriverFactory {
 
         ChromeDriverService service = ChromeDriverService.createDefaultService();
         ChromeDriver driver = new ChromeDriver(service, options);
-        driver.executeCdpCommand("Page.addScriptToEvaluateOnNewDocument",
-                Map.of("source", "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"));
-        driver.manage().timeouts().implicitlyWait(Duration.ZERO);
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(45));
+        driver.executeCdpCommand("Page.addScriptToEvaluateOnNewDocument", Map.of("source", STEALTH_SCRIPT));
+        configureTimeouts(driver);
+
         DRIVER.set(driver);
         SERVICE.set(service);
         PROFILE.set(profile);
+    }
+
+    private static void initEdge(boolean headless) {
+        Path profile = createProfileDirectory("awesomeqa-edge-");
+
+        EdgeOptions options = new EdgeOptions();
+        if (headless) {
+            options.addArguments("--headless=new");
+        }
+        options.setPageLoadStrategy(PageLoadStrategy.EAGER);
+        options.addArguments("--window-size=1440,1000");
+        options.addArguments("--disable-gpu");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--remote-allow-origins=*");
+        options.addArguments("--inprivate");
+        options.addArguments("--user-data-dir=" + profile.toAbsolutePath());
+
+        options.addArguments("--disable-blink-features=AutomationControlled");
+        options.setExperimentalOption("excludeSwitches", List.of("enable-automation"));
+        options.setExperimentalOption("useAutomationExtension", false);
+
+        EdgeDriverService service = EdgeDriverService.createDefaultService();
+        EdgeDriver driver = new EdgeDriver(service, options);
+        driver.executeCdpCommand("Page.addScriptToEvaluateOnNewDocument", Map.of("source", STEALTH_SCRIPT));
+        configureTimeouts(driver);
+
+        DRIVER.set(driver);
+        SERVICE.set(service);
+        PROFILE.set(profile);
+    }
+
+    private static void initFirefox(boolean headless) {
+        FirefoxOptions options = new FirefoxOptions();
+        if (headless) {
+            options.addArguments("-headless");
+        }
+        options.setPageLoadStrategy(PageLoadStrategy.EAGER);
+        options.addArguments("--width=1440", "--height=1000");
+        options.addPreference("dom.webdriver.enabled", false);
+        options.addPreference("useAutomationExtension", false);
+
+        GeckoDriverService service = GeckoDriverService.createDefaultService();
+        FirefoxDriver driver = new FirefoxDriver(service, options);
+        driver.manage().window().setSize(new Dimension(1440, 1000));
+        configureTimeouts(driver);
+
+        DRIVER.set(driver);
+        SERVICE.set(service);
+    }
+
+    private static void configureTimeouts(WebDriver driver) {
+        driver.manage().timeouts().implicitlyWait(Duration.ZERO);
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(45));
     }
 
     public static WebDriver get() {
@@ -79,7 +156,7 @@ public final class DriverFactory {
 
     public static void quit() {
         WebDriver driver = DRIVER.get();
-        ChromeDriverService service = SERVICE.get();
+        DriverService service = SERVICE.get();
         Path profile = PROFILE.get();
 
         boolean quitCleanly = false;
@@ -89,7 +166,7 @@ public final class DriverFactory {
                 CompletableFuture.runAsync(driver::quit).get(15, TimeUnit.SECONDS);
                 quitCleanly = true;
             } catch (Exception ignored) {
-                // Force-kill this driver's Chrome processes below.
+                // Force-kill this driver's browser processes below.
             }
         }
 
@@ -114,11 +191,11 @@ public final class DriverFactory {
         }
     }
 
-    private static Path createProfileDirectory() {
+    private static Path createProfileDirectory(String prefix) {
         try {
-            return Files.createTempDirectory("awesomeqa-chrome-");
+            return Files.createTempDirectory(prefix);
         } catch (IOException exception) {
-            throw new IllegalStateException("Could not create a Chrome profile directory", exception);
+            throw new IllegalStateException("Could not create a browser profile directory", exception);
         }
     }
 

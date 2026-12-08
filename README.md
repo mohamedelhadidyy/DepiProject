@@ -16,7 +16,7 @@ user accounts at runtime, so the suite has no dependency on pre-existing credent
 | Allure Report | 3.2.0 |
 | Log4j2 | 2.26.1 |
 | Maven Surefire | 3.5.6 |
-| Browser | Google Chrome (Selenium Manager resolves the driver) |
+| Browser | Google Chrome, Microsoft Edge, Mozilla Firefox (Selenium Manager resolves drivers) |
 
 ## Prerequisites
 
@@ -39,7 +39,7 @@ Runtime settings live in `src/test/resources/config.properties`:
 | Key | Default | Purpose |
 | --- | --- | --- |
 | `baseUrl` | `https://awesomeqa.com/ui/` | Application under test |
-| `browser` | `chrome` | Browser family (Chrome is supported) |
+| `browser` | `chrome` | Browser to run (`chrome`, `edge`, or `firefox`) |
 | `headless` | `true` | Run Chrome without a visible window |
 | `timeout` | `45` | Explicit-wait timeout in seconds |
 
@@ -53,6 +53,10 @@ mvn test
 
 # Smoke subset (9 happy-path cases)
 mvn test -DsuiteXmlFile=testng-smoke.xml
+
+# Cross-browser execution (chrome, edge, or firefox)
+mvn test -Dbrowser=edge -DsuiteXmlFile=testng-smoke.xml
+mvn test -Dbrowser=firefox -DsuiteXmlFile=testng-smoke.xml
 
 # Defect triage: known-defect tests execute; manual cases still skip
 mvn test -Pfull
@@ -125,7 +129,7 @@ src/test/resources/
 | Category Navigation | `TC_N16` | Navigate from a main category to a sub-category | regression |
 | Category Navigation | `TC_N18` | Logged-in user opens the main categories | regression |
 | Product Listing | `TC_N13` | Special price matches between card and product page | regression |
-| Product Listing | `TC_N14` | Category product count matches the listing total | manual |
+| Product Listing | `TC_N14` | Category product count matches the listing total (`BUG-006`) | known-defect |
 | Sorting and Pagination | `TC_N10` | Sort by price ascending and descending | regression |
 | Sorting and Pagination | `TC_N24` | Change items shown per page | regression |
 | Product Reviews | `TC_06` | Review submission with boundary length validation | regression |
@@ -145,7 +149,7 @@ src/test/resources/
 
 ### Known Defects
 
-The four `BUG-*` cases document defects observed on the live site. In the default suite they are reported
+The five `BUG-*` cases document defects observed on the live site. In the default suite they are reported
 as **skipped**, with the test description (including the BUG-ID) as the skip reason. Running `-Pfull`
 executes them for triage; they are expected to fail while the defects remain:
 
@@ -153,13 +157,13 @@ executes them for triage; they are expected to fail while the defects remain:
 - `BUG-002` — An out-of-stock product can be added to the cart.
 - `BUG-003` — A cart quantity of `-1` is accepted.
 - `BUG-005` — Cart quantity updates and product removal do not behave as the specification requires.
+- `BUG-006` — The Desktops category menu count (13) does not match the listing total (12).
 
 ### Manual Cases
 
 - `TC_03` — Checkout is blocked in the specification until the payment/shipping flow is clarified.
-- `TC_N14` — The menu count (13) and the listing total (12) differ and need a business decision.
 
-Both throw `SkipException` with the reason above, so they appear as skipped in every suite rather than
+It throws `SkipException` with the reason above, so it appears as skipped in every suite rather than
 silently disappearing.
 
 ## Design Notes

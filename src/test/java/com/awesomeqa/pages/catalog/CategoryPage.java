@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 public class CategoryPage extends BasePage {
 
     private static final Pattern SHOWING_TOTAL = Pattern.compile("of\\s+([0-9,]+)");
+    private static final Pattern PARENTHETICAL_COUNT = Pattern.compile("\\((\\d+)\\)");
 
     // This theme renders category titles as h2, while other pages use h1.
     private final By heading = By.cssSelector("#content h1, #content h2");
@@ -98,6 +99,21 @@ public class CategoryPage extends BasePage {
             return 0;
         }
         return Integer.parseInt(matcher.group(1).replace(",", ""));
+    }
+
+    public int sidebarCategoryCount(String categoryName) {
+        String label = findAll(By.cssSelector("#column-left .list-group a")).stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .filter(value -> value.startsWith(categoryName))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "Category '" + categoryName + "' was not found in the left sidebar"));
+        Matcher matcher = PARENTHETICAL_COUNT.matcher(label);
+        if (!matcher.find()) {
+            throw new IllegalStateException("No product count found in sidebar label: " + label);
+        }
+        return Integer.parseInt(matcher.group(1));
     }
 
     public CategoryPage sortBy(String visibleText) {

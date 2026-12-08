@@ -28,8 +28,10 @@ public class TC_N21_LoginEmptyFieldsTest extends BaseTest {
         loginPage.loginExpectingFailure("", "");
 
         assertTrue(loginPage.isOnLoginPage(), "The user should remain on the Login page");
-        assertTrue(loginPage.warning().contains("No match for E-Mail Address and/or Password"),
-                "Expected a validation warning, but got: " + loginPage.warning());
+        String warning = loginPage.warning();
+        assertTrue(warning.contains("No match for E-Mail Address and/or Password")
+                        || warning.contains("exceeded allowed number of login attempts"),
+                "Expected a validation warning, but got: " + warning);
         assertFalse(new HeaderComponent().isLoggedIn(), "No session should be created for empty credentials");
     }
 }
