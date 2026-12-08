@@ -45,7 +45,7 @@ public class RegisterPage extends BasePage {
 
     public RegisterPage submit() {
         click(submit);
-        wait.until(driver -> driver.getCurrentUrl().contains("route=account/success")
+        wait.until(driver -> currentUrlContains("route=account/success")
                 || !driver.findElements(By.cssSelector(".alert-danger")).isEmpty()
                 || !driver.findElements(By.cssSelector(".text-danger")).isEmpty());
         return this;

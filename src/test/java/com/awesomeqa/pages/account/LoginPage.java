@@ -19,7 +19,7 @@ public class LoginPage extends BasePage {
         type(password, passwordValue);
         click(loginButton);
         wait.until(driver -> !driver.findElements(By.cssSelector(".alert-danger")).isEmpty()
-                || driver.getCurrentUrl().contains("route=account/account"));
+                || currentUrlContains("route=account/account"));
         return this;
     }
 

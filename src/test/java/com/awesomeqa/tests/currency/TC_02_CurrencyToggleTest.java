@@ -40,10 +40,10 @@ public class TC_02_CurrencyToggleTest extends BaseTest {
 
         header.selectCurrency("EUR");
 
-        assertEquals(header.activeCurrencySymbol(), "\u20ac", "The active currency symbol should switch to Euro");
+        assertEquals(header.activeCurrencySymbol(), "€", "The active currency symbol should switch to Euro");
         String eurPriceText = homePage.featuredPrice(PRODUCT);
         double eurPrice = BasePage.parseMoney(eurPriceText);
-        assertTrue(eurPriceText.contains("\u20ac"), "The Euro price should show the \u20ac symbol: " + eurPriceText);
+        assertTrue(eurPriceText.contains("€"), "The Euro price should show the € symbol: " + eurPriceText);
         assertTrue(eurPrice > 0, "The Euro price should be positive: " + eurPriceText);
         assertNotEquals(eurPrice, usdPrice, 0.01,
                 "The price should be converted when the currency changes");

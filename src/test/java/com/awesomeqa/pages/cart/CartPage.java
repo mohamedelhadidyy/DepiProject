@@ -128,7 +128,7 @@ public class CartPage extends BasePage {
     }
 
     public CartPage applyCoupon(String code) {
-        if (findAll(By.id("input-coupon")).isEmpty() || !findAll(By.id("input-coupon")).get(0).isDisplayed()) {
+        if (findAll(By.id("input-coupon")).isEmpty() || !findAll(By.id("input-coupon")).getFirst().isDisplayed()) {
             click(By.cssSelector("a[href='#collapse-coupon']"));
         }
         type(By.id("input-coupon"), code);

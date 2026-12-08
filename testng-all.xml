@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="AwesomeQA Full Suite (including known defects and manual cases)" verbose="1" parallel="none">
+<suite name="AwesomeQA Full Suite (including known defects and manual cases)">
 
     <listeners>
         <listener class-name="com.awesomeqa.utils.TestListener"/>
     </listeners>
 
     <test name="AwesomeQA All Cases">
+        <groups>
+            <define name="smoke"/>
+            <define name="regression"/>
+            <define name="manual"/>
+            <define name="known-defect"/>
+        </groups>
         <packages>
             <package name="com.awesomeqa.tests.login"/>
             <package name="com.awesomeqa.tests.registration"/>

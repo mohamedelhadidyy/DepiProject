@@ -58,7 +58,19 @@ public final class DriverFactory {
 
     private static void initChrome(boolean headless) {
         Path profile = createProfileDirectory("awesomeqa-chrome-");
+        ChromeOptions options = buildChromeOptions(headless, profile);
 
+        ChromeDriverService service = ChromeDriverService.createDefaultService();
+        ChromeDriver driver = new ChromeDriver(service, options);
+        driver.executeCdpCommand("Page.addScriptToEvaluateOnNewDocument", Map.of("source", STEALTH_SCRIPT));
+        configureTimeouts(driver);
+
+        DRIVER.set(driver);
+        SERVICE.set(service);
+        PROFILE.set(profile);
+    }
+
+    private static ChromeOptions buildChromeOptions(boolean headless, Path profile) {
         ChromeOptions options = new ChromeOptions();
         if (headless) {
             options.addArguments("--headless=new");
@@ -81,9 +93,15 @@ public final class DriverFactory {
         options.addArguments("--disable-blink-features=AutomationControlled");
         options.setExperimentalOption("excludeSwitches", List.of("enable-automation"));
         options.setExperimentalOption("useAutomationExtension", false);
+        return options;
+    }
 
-        ChromeDriverService service = ChromeDriverService.createDefaultService();
-        ChromeDriver driver = new ChromeDriver(service, options);
+    private static void initEdge(boolean headless) {
+        Path profile = createProfileDirectory("awesomeqa-edge-");
+        EdgeOptions options = buildEdgeOptions(headless, profile);
+
+        EdgeDriverService service = EdgeDriverService.createDefaultService();
+        EdgeDriver driver = new EdgeDriver(service, options);
         driver.executeCdpCommand("Page.addScriptToEvaluateOnNewDocument", Map.of("source", STEALTH_SCRIPT));
         configureTimeouts(driver);
 
@@ -92,9 +110,7 @@ public final class DriverFactory {
         PROFILE.set(profile);
     }
 
-    private static void initEdge(boolean headless) {
-        Path profile = createProfileDirectory("awesomeqa-edge-");
-
+    private static EdgeOptions buildEdgeOptions(boolean headless, Path profile) {
         EdgeOptions options = new EdgeOptions();
         if (headless) {
             options.addArguments("--headless=new");
@@ -111,26 +127,11 @@ public final class DriverFactory {
         options.addArguments("--disable-blink-features=AutomationControlled");
         options.setExperimentalOption("excludeSwitches", List.of("enable-automation"));
         options.setExperimentalOption("useAutomationExtension", false);
-
-        EdgeDriverService service = EdgeDriverService.createDefaultService();
-        EdgeDriver driver = new EdgeDriver(service, options);
-        driver.executeCdpCommand("Page.addScriptToEvaluateOnNewDocument", Map.of("source", STEALTH_SCRIPT));
-        configureTimeouts(driver);
-
-        DRIVER.set(driver);
-        SERVICE.set(service);
-        PROFILE.set(profile);
+        return options;
     }
 
     private static void initFirefox(boolean headless) {
-        FirefoxOptions options = new FirefoxOptions();
-        if (headless) {
-            options.addArguments("-headless");
-        }
-        options.setPageLoadStrategy(PageLoadStrategy.EAGER);
-        options.addArguments("--width=1440", "--height=1000");
-        options.addPreference("dom.webdriver.enabled", false);
-        options.addPreference("useAutomationExtension", false);
+        FirefoxOptions options = buildFirefoxOptions(headless);
 
         GeckoDriverService service = GeckoDriverService.createDefaultService();
         FirefoxDriver driver = new FirefoxDriver(service, options);
@@ -139,6 +140,18 @@ public final class DriverFactory {
 
         DRIVER.set(driver);
         SERVICE.set(service);
+    }
+
+    private static FirefoxOptions buildFirefoxOptions(boolean headless) {
+        FirefoxOptions options = new FirefoxOptions();
+        if (headless) {
+            options.addArguments("-headless");
+        }
+        options.setPageLoadStrategy(PageLoadStrategy.EAGER);
+        options.addArguments("--width=1440", "--height=1000");
+        options.addPreference("dom.webdriver.enabled", false);
+        options.addPreference("useAutomationExtension", false);
+        return options;
     }
 
     private static void configureTimeouts(WebDriver driver) {

@@ -173,7 +173,7 @@ public abstract class BasePage {
      */
     public String optionalText(By locator) {
         List<WebElement> elements = driver.findElements(locator);
-        return elements.isEmpty() ? "" : elements.get(0).getText().trim();
+        return elements.isEmpty() ? "" : elements.getFirst().getText().trim();
     }
 
     public String successAlert() {
@@ -192,8 +192,17 @@ public abstract class BasePage {
         return text(By.id("content"));
     }
 
+    /**
+     * Selenium declares {@link WebDriver#getCurrentUrl()} as nullable; expose an empty string instead so
+     * callers can safely use string methods.
+     */
     public String currentUrl() {
-        return driver.getCurrentUrl();
+        String url = driver.getCurrentUrl();
+        return url == null ? "" : url;
+    }
+
+    protected boolean currentUrlContains(String fragment) {
+        return currentUrl().contains(fragment);
     }
 
     /**

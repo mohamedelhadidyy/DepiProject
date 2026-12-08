@@ -22,7 +22,7 @@ public class ContactUsPage extends BasePage {
         type(email, emailValue);
         type(enquiry, enquiryValue);
         click(submit);
-        wait.until(driver -> driver.getCurrentUrl().contains("information/contact/success")
+        wait.until(driver -> currentUrlContains("information/contact/success")
                 || !driver.findElements(By.cssSelector(".text-danger")).isEmpty()
                 || !driver.findElements(By.cssSelector(".alert-danger")).isEmpty());
         return this;
@@ -31,7 +31,7 @@ public class ContactUsPage extends BasePage {
     public String waitForSuccess() {
         wait.until(driver -> {
             try {
-                return driver.getCurrentUrl().contains("information/contact/success")
+                return currentUrlContains("information/contact/success")
                         || driver.findElement(By.id("content")).getText()
                         .contains("successfully sent to the store owner");
             } catch (NoSuchElementException | StaleElementReferenceException exception) {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="AwesomeQA Default Suite" verbose="1" parallel="none">
+<suite name="AwesomeQA Default Suite">
 
     <listeners>
         <listener class-name="com.awesomeqa.utils.TestListener"/>
@@ -9,6 +9,12 @@
     </listeners>
 
     <test name="AwesomeQA Automated Tests">
+        <groups>
+            <define name="smoke"/>
+            <define name="regression"/>
+            <define name="manual"/>
+            <define name="known-defect"/>
+        </groups>
         <packages>
             <package name="com.awesomeqa.tests.login"/>
             <package name="com.awesomeqa.tests.registration"/>
