@@ -7,14 +7,14 @@ import org.testng.SkipException;
 
 /**
  * Marks documented defects as skipped in the default suite so they remain visible in reports with their
- * BUG-ID instead of disappearing behind a group exclusion. The full suite does not register this listener,
- * so the same tests still execute there for defect triage.
+ * BUG-ID instead of disappearing behind a group exclusion. Pass {@code -DskipKnownDefects=false} (or use
+ * {@code -Pfull}) to execute the same tests for defect triage.
  */
 public class KnownDefectSkipListener implements IInvokedMethodListener {
 
     @Override
     public void beforeInvocation(IInvokedMethod method, ITestResult testResult) {
-        if (!method.isTestMethod()) {
+        if (!method.isTestMethod() || !Boolean.parseBoolean(System.getProperty("skipKnownDefects", "true"))) {
             return;
         }
 

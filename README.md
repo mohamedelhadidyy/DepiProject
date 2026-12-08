@@ -66,6 +66,10 @@ mvn test -Dbrowser=edge -Dheadless=true -DsuiteXmlFile=testng-smoke.xml
 # Defect triage: known-defect tests execute; manual cases still skip
 mvn test -Pfull
 
+# Single test (the suite XML is bypassed so -Dtest is honoured)
+mvn test -Psingle -Dtest=TC_01_ValidAndInvalidLoginTest
+mvn test -Psingle -Dtest=TC_01_ValidAndInvalidLoginTest#verifyValidAndInvalidLogin
+
 # Any custom suite
 mvn test -DsuiteXmlFile=path/to/suite.xml
 ```
@@ -74,7 +78,10 @@ mvn test -DsuiteXmlFile=path/to/suite.xml
 | --- | --- | --- |
 | `testng.xml` | 32 | Default; 26 pass, 6 reported as skipped with a reason |
 | `testng-smoke.xml` | 9 | Happy-path confidence check |
-| `testng-all.xml` | 32 | Used by the `full` profile; known-defect tests execute for triage |
+
+In IntelliJ, run a single case from the gutter arrow next to the class or method, or add a **TestNG**
+run configuration with *Test kind* = Class/Method. VM options such as `-Dbrowser=edge -Dheadless=false`
+work the same way as on the command line.
 
 ## Reporting and Test Output
 
@@ -190,7 +197,8 @@ silently disappearing.
   fresh account, so tests remain independent.
 - **Thread-local driver** — `DriverFactory` keeps a `WebDriver` per thread, ready for future parallel runs.
 - **Known-defect visibility** — the default suite registers `KnownDefectSkipListener`, which reports each
-  `known-defect` test as skipped with its BUG-ID. The full suite omits the listener so those tests run.
+  `known-defect` test as skipped with its BUG-ID. `-Pfull` (or `-DskipKnownDefects=false`) switches the
+  same listener off so those tests run for triage.
 - **Resilient navigation** — Chrome uses `PageLoadStrategy.EAGER`, stealth options, and a CDP override for
   `navigator.webdriver` so slow resources and the site's Cloudflare check do not stall navigation.
 - **Bounded teardown** — each driver gets a unique temporary Chrome profile. If `quit()` hangs, teardown stops
