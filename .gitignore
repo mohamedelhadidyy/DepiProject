@@ -1,8 +1,21 @@
+# Maven build output
 target/
+
+# Allure report output and local CLI/Node cache
 allure-results/
 allure-report/
 .allure/
+
+# Test run artifacts
 test-output/
 screenshots/
+*.log
+
+# IDE
 .idea/
 *.iml
+.vscode/
+
+# OS noise
+.DS_Store
+Thumbs.db

@@ -71,20 +71,30 @@ mvn test -DsuiteXmlFile=path/to/suite.xml
 | `testng-smoke.xml` | 9 | Happy-path confidence check |
 | `testng-all.xml` | 32 | Used by the `full` profile; known-defect tests execute for triage |
 
-## Reporting
+## Reporting and Test Output
 
-Allure results are written to `target/allure-results`. A screenshot of the failing page is attached to the
-report automatically for every failed test.
+Every test artifact is written to one easy-to-find folder at the project root: `test-output/`.
+
+| Path | Contents |
+| --- | --- |
+| `test-output/allure-report/index.html` | Static Allure HTML report — open this file |
+| `test-output/allure-results/` | Raw Allure results (XML/JSON and attachments) |
+| `test-output/surefire-reports/` | TestNG / Surefire HTML and XML reports |
+| `test-output/logs/test-execution.log` | Full run log for the latest run |
 
 ```powershell
-# Build a static report under target/site/allure-maven-plugin
+# Run the tests, then build the static report
+mvn clean test
 mvn allure:report
 
-# Or open the report locally
+# Build and open the report locally
 mvn allure:serve
 ```
 
-Logs are emitted through Log4j2 to the console.
+A screenshot of the failing page is attached to the report automatically for every failed test.
+Logs are written to both the console and `test-output/logs/test-execution.log`.
+
+`mvn clean` removes `test-output/` together with `target/`, so each run starts from a clean slate.
 
 ## Project Structure
 
@@ -108,6 +118,7 @@ src/test/java/com/awesomeqa/
 src/test/resources/
   config.properties
   log4j2.xml
+test-output/                 Generated: Allure report, raw results, Surefire reports, logs
 ```
 
 ## Coverage
