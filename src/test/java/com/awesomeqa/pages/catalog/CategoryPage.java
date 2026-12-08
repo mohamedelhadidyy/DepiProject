@@ -162,19 +162,24 @@ public class CategoryPage extends BasePage {
     }
 
     public CategoryPage addToCart(String productName) {
-        visible(card(productName)).findElement(By.cssSelector("button[onclick*='cart.add']")).click();
-        waitForSuccessBanner(productName);
-        return this;
+        return clickCardButton(productName, "button[onclick*='cart.add']");
     }
 
     public CategoryPage addToWishlist(String productName) {
-        visible(card(productName)).findElement(By.cssSelector("button[onclick*='wishlist.add']")).click();
-        waitForSuccessBanner(productName);
-        return this;
+        return clickCardButton(productName, "button[onclick*='wishlist.add']");
     }
 
     public CategoryPage addToCompare(String productName) {
-        visible(card(productName)).findElement(By.cssSelector("button[onclick*='compare.add']")).click();
+        return clickCardButton(productName, "button[onclick*='compare.add']");
+    }
+
+    /**
+     * The card action buttons sit under the product-name heading for part of the card, so a native click can
+     * be intercepted. A JavaScript click dispatches the same onclick handler without depending on hit-testing.
+     */
+    private CategoryPage clickCardButton(String productName, String selector) {
+        executeScript("arguments[0].click();",
+                visible(card(productName)).findElement(By.cssSelector(selector)));
         waitForSuccessBanner(productName);
         return this;
     }
