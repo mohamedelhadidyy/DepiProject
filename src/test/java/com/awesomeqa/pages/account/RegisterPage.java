@@ -8,12 +8,10 @@ public class RegisterPage extends BasePage {
 
     private final By firstName = By.id("input-firstname");
     private final By lastName = By.id("input-lastname");
-    private final By email = By.id("input-email");
     private final By telephone = By.id("input-telephone");
     private final By password = By.id("input-password");
     private final By confirm = By.id("input-confirm");
     private final By agree = By.name("agree");
-    private final By submit = By.cssSelector("input[type='submit'][value='Continue']");
     private final By heading = By.cssSelector("#content h1");
 
     public RegisterPage open() {
@@ -24,7 +22,7 @@ public class RegisterPage extends BasePage {
     public RegisterPage fill(TestData.User user) {
         type(firstName, user.firstName());
         type(lastName, user.lastName());
-        type(email, user.email());
+        type(EMAIL_INPUT, user.email());
         type(telephone, user.telephone());
         type(password, user.password());
         type(confirm, user.password());
@@ -44,7 +42,7 @@ public class RegisterPage extends BasePage {
     }
 
     public RegisterPage submit() {
-        click(submit);
+        click(CONTINUE_BUTTON);
         wait.until(driver -> currentUrlContains("route=account/success")
                 || !driver.findElements(By.cssSelector(".alert-danger")).isEmpty()
                 || !driver.findElements(By.cssSelector(".text-danger")).isEmpty());

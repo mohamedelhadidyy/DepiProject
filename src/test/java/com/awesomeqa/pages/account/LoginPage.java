@@ -5,7 +5,6 @@ import org.openqa.selenium.By;
 
 public class LoginPage extends BasePage {
 
-    private final By email = By.id("input-email");
     private final By password = By.id("input-password");
     private final By loginButton = By.cssSelector("input[type='submit'][value='Login']");
 
@@ -15,7 +14,7 @@ public class LoginPage extends BasePage {
     }
 
     public LoginPage loginExpectingFailure(String emailValue, String passwordValue) {
-        type(email, emailValue);
+        type(EMAIL_INPUT, emailValue);
         type(password, passwordValue);
         click(loginButton);
         wait.until(driver -> !driver.findElements(By.cssSelector(".alert-danger")).isEmpty()

@@ -8,7 +8,6 @@ import org.openqa.selenium.StaleElementReferenceException;
 public class ContactUsPage extends BasePage {
 
     private final By name = By.id("input-name");
-    private final By email = By.id("input-email");
     private final By enquiry = By.id("input-enquiry");
     private final By submit = By.cssSelector("input[type='submit'][value='Submit']");
 
@@ -19,7 +18,7 @@ public class ContactUsPage extends BasePage {
 
     public ContactUsPage submit(String nameValue, String emailValue, String enquiryValue) {
         type(name, nameValue);
-        type(email, emailValue);
+        type(EMAIL_INPUT, emailValue);
         type(enquiry, enquiryValue);
         click(submit);
         wait.until(driver -> currentUrlContains("information/contact/success")

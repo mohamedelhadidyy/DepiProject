@@ -5,15 +5,13 @@ import org.openqa.selenium.By;
 
 public class GiftCertificatePage extends BasePage {
 
-    private final By submit = By.cssSelector("input[type='submit'][value='Continue']");
-
     public GiftCertificatePage open() {
         navigate("index.php?route=account/voucher");
         return this;
     }
 
     public GiftCertificatePage submitEmpty() {
-        click(submit);
+        click(CONTINUE_BUTTON);
         wait.until(driver -> !driver.findElements(By.cssSelector(".alert-danger")).isEmpty()
                 || !driver.findElements(By.cssSelector(".text-danger")).isEmpty());
         return this;

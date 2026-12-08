@@ -72,7 +72,7 @@ public class CategoryPage extends BasePage {
         return findAll(subCategoryLinks).stream().anyMatch(WebElement::isDisplayed);
     }
 
-    public List<String> priceTexts() {
+    private List<String> priceTexts() {
         return findAll(prices).stream()
                 .map(WebElement::getText)
                 .map(String::trim)
@@ -83,7 +83,7 @@ public class CategoryPage extends BasePage {
         return priceTexts().stream().map(BasePage::parseMoney).collect(Collectors.toList());
     }
 
-    public String showingText() {
+    private String showingText() {
         return findAll(By.cssSelector("#content .text-right")).stream()
                 .map(WebElement::getText)
                 .map(String::trim)

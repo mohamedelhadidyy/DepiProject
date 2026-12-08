@@ -21,6 +21,11 @@ public abstract class BasePage {
 
     private static final Pattern MONEY = Pattern.compile("([0-9][0-9,]*\\.[0-9]{2})");
 
+    /** Shared by the login, registration, forgotten-password and contact pages. */
+    protected static final By EMAIL_INPUT = By.id("input-email");
+    /** Shared by the registration, forgotten-password, gift-certificate and address-book forms. */
+    protected static final By CONTINUE_BUTTON = By.cssSelector("input[type='submit'][value='Continue']");
+
     protected final WebDriver driver;
     protected final WebDriverWait wait;
 
@@ -137,7 +142,7 @@ public abstract class BasePage {
     /**
      * Returns the trimmed text of the first match, or an empty string when the element is absent.
      */
-    public String optionalText(By locator) {
+    protected String optionalText(By locator) {
         List<WebElement> elements = driver.findElements(locator);
         return elements.isEmpty() ? "" : elements.getFirst().getText().trim();
     }
@@ -150,7 +155,7 @@ public abstract class BasePage {
         return optionalText(By.cssSelector(".alert-danger"));
     }
 
-    public int errorCount() {
+    protected int errorCount() {
         return driver.findElements(By.cssSelector(".text-danger")).size();
     }
 

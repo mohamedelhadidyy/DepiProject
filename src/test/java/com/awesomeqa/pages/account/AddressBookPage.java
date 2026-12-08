@@ -15,7 +15,6 @@ public class AddressBookPage extends BasePage {
     private final By postcode = By.id("input-postcode");
     private final By country = By.id("input-country");
     private final By zone = By.id("input-zone");
-    private final By submit = By.cssSelector("input[type='submit'][value='Continue']");
     private final By addressBookHeading = By.cssSelector("#content h2");
 
     public AddressBookPage open() {
@@ -63,7 +62,7 @@ public class AddressBookPage extends BasePage {
     }
 
     public AddressBookPage submit() {
-        click(submit);
+        click(CONTINUE_BUTTON);
         waitForText(addressBookHeading, "Address Book Entries");
         return this;
     }

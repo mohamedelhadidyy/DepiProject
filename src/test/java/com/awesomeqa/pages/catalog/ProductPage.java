@@ -71,7 +71,7 @@ public class ProductPage extends BasePage {
         return this;
     }
 
-    public void clearReviewAlert() {
+    private void clearReviewAlert() {
         ((JavascriptExecutor) driver).executeScript(
                 "document.querySelectorAll('#tab-review .alert').forEach(function (element) { element.remove(); });");
     }

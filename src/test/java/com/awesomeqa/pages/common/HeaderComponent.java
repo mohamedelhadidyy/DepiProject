@@ -20,7 +20,7 @@ public class HeaderComponent extends BasePage {
         click(searchButton);
     }
 
-    public String wishlistText() {
+    private String wishlistText() {
         return text(wishlistTotal);
     }
 

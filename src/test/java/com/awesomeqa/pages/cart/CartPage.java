@@ -89,21 +89,21 @@ public class CartPage extends BasePage {
         return alert.contains("***") || alert.contains("not available in the desired quantity");
     }
 
-    public String subTotal() {
+    private String subTotal() {
         return text(By.xpath("//div[@id='content']//strong[normalize-space()='Sub-Total:']/ancestor::tr/td[last()]"));
     }
 
-    public String ecoTax() {
+    private String ecoTax() {
         return text(By.xpath("//div[@id='content']//strong[contains(normalize-space(),'Eco Tax')]"
                 + "/ancestor::tr/td[last()]"));
     }
 
-    public String vat() {
+    private String vat() {
         return text(By.xpath("//div[@id='content']//strong[contains(normalize-space(),'VAT')]"
                 + "/ancestor::tr/td[last()]"));
     }
 
-    public String total() {
+    private String total() {
         return text(By.xpath("//div[@id='content']//strong[normalize-space()='Total:']/ancestor::tr/td[last()]"));
     }
 
