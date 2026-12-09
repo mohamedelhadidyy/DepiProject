@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFF"/><stop offset="0.55" stop-color="#F3F7FC"/><stop offset="1" stop-color="#EEF3FF"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FBFCFF"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#1E293B" flood-opacity="0.10"/></filter>
+    <filter id="smallshadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#1E293B" flood-opacity="0.10"/></filter>
+  </defs>
+
+  <rect width="2560" height="1440" fill="url(#bg)"/>
+  <circle cx="2290" cy="90" r="260" fill="#CFEAFF" opacity="0.25"/>
+  <circle cx="350" cy="1370" r="330" fill="#DDD6FE" opacity="0.22"/>
+
+  <!-- DEPI Header -->
+  <g transform="translate(110,75)">
+    <rect width="360" height="105" rx="24" fill="#FFFFFF" filter="url(#smallshadow)"/>
+    <rect x="22" y="22" width="62" height="62" rx="14" fill="#4F46E5"/>
+    <path d="M43 38h20v30H43zM39 34h28M39 72h28" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <text x="102" y="50" font-family="Segoe UI, Arial" font-size="31" font-weight="800" fill="#172554">DEPI</text>
+    <text x="102" y="79" font-family="Segoe UI, Arial" font-size="17" font-weight="600" fill="#64748B">Digital Egypt Pioneers Initiative</text>
+  </g>
+  <g transform="translate(2070,91)">
+    <rect width="380" height="72" rx="36" fill="#EEF2FF"/>
+    <text x="190" y="31" text-anchor="middle" font-family="Segoe UI, Arial" font-size="17" font-weight="700" fill="#64748B">DEPI TRACK</text>
+    <text x="190" y="57" text-anchor="middle" font-family="Segoe UI, Arial" font-size="26" font-weight="800" fill="#4F46E5">Software Testing</text>
+  </g>
+
+  <!-- Title -->
+  <text x="1280" y="228" text-anchor="middle" font-family="Segoe UI, Arial" font-size="68" font-weight="850" fill="#172554">AwesomeQA Test Automation</text>
+  <rect x="870" y="252" width="820" height="8" rx="4" fill="url(#title)"/>
+  <text x="1280" y="305" text-anchor="middle" font-family="Segoe UI, Arial" font-size="28" font-weight="650" fill="#64748B">Selenium 4 + TestNG Framework • 32 Test Cases • 3 Browsers</text>
+
+  <!-- Overview cards -->
+  <g filter="url(#smallshadow)">
+    <rect x="110" y="360" width="430" height="248" rx="28" fill="url(#card)" stroke="#E2E8F0"/>
+    <rect x="110" y="360" width="430" height="12" rx="6" fill="#4F46E5"/>
+    <circle cx="170" cy="425" r="34" fill="#EEF2FF"/><text x="170" y="439" text-anchor="middle" font-size="32">🎯</text>
+    <text x="220" y="436" font-family="Segoe UI, Arial" font-size="30" font-weight="800" fill="#172554">PROJECT OVERVIEW</text>
+    <text x="150" y="500" font-family="Segoe UI, Arial" font-size="25" font-weight="650" fill="#334155">Automate E-Commerce</text>
+    <text x="150" y="538" font-family="Segoe UI, Arial" font-size="25" font-weight="650" fill="#334155">customer journeys</text>
+    <text x="150" y="576" font-family="Segoe UI, Arial" font-size="21" fill="#64748B">AwesomeQA live UI website</text>
+  </g>
+
+  <g filter="url(#smallshadow)">
+    <rect x="575" y="360" width="430" height="248" rx="28" fill="url(#card)" stroke="#E2E8F0"/>
+    <rect x="575" y="360" width="430" height="12" rx="6" fill="#7C3AED"/>
+    <circle cx="635" cy="425" r="34" fill="#F3E8FF"/><text x="635" y="439" text-anchor="middle" font-size="32">⚠</text>
+    <text x="685" y="436" font-family="Segoe UI, Arial" font-size="30" font-weight="800" fill="#172554">BUSINESS NEED</text>
+    <text x="615" y="500" font-family="Segoe UI, Arial" font-size="25" font-weight="650" fill="#334155">Repeatable regression</text>
+    <text x="615" y="538" font-family="Segoe UI, Arial" font-size="25" font-weight="650" fill="#334155">validation at scale</text>
+    <text x="615" y="576" font-family="Segoe UI, Arial" font-size="21" fill="#64748B">Visible • Maintainable • Reportable</text>
+  </g>
+
+  <g filter="url(#smallshadow)">
+    <rect x="1040" y="360" width="430" height="248" rx="28" fill="url(#card)" stroke="#E2E8F0"/>
+    <rect x="1040" y="360" width="430" height="12" rx="6" fill="#06B6D4"/>
+    <circle cx="1100" cy="425" r="34" fill="#CFFAFE"/><text x="1100" y="439" text-anchor="middle" font-size="32">✓</text>
+    <text x="1150" y="436" font-family="Segoe UI, Arial" font-size="30" font-weight="800" fill="#172554">PROPOSED SOLUTION</text>
+    <text x="1080" y="500" font-family="Segoe UI, Arial" font-size="25" font-weight="650" fill="#334155">Selenium Page Objects</text>
+    <text x="1080" y="538" font-family="Segoe UI, Arial" font-size="25" font-weight="650" fill="#334155">TestNG suites + Maven</text>
+    <text x="1080" y="576" font-family="Segoe UI, Arial" font-size="21" fill="#64748B">Runtime test data • Explicit waits</text>
+  </g>
+
+  <g filter="url(#smallshadow)">
+    <rect x="1505" y="360" width="945" height="248" rx="28" fill="url(#card)" stroke="#E2E8F0"/>
+    <rect x="1505" y="360" width="945" height="12" rx="6" fill="#F97316"/>
+    <circle cx="1565" cy="425" r="34" fill="#FFEDD5"/><text x="1565" y="439" text-anchor="middle" font-size="32">⌁</text>
+    <text x="1615" y="436" font-family="Segoe UI, Arial" font-size="30" font-weight="800" fill="#172554">CORE COVERAGE</text>
+    <g font-family="Segoe UI, Arial" font-size="22" font-weight="650" fill="#334155">
+      <g transform="translate(1545,490)"><rect width="280" height="42" rx="21" fill="#EFF6FF"/><text x="140" y="28" text-anchor="middle">Account &amp; Login</text></g>
+      <g transform="translate(1845,490)"><rect width="280" height="42" rx="21" fill="#F5F3FF"/><text x="140" y="28" text-anchor="middle">Search &amp; Catalog</text></g>
+      <g transform="translate(2145,490)"><rect width="260" height="42" rx="21" fill="#ECFDF5"/><text x="130" y="28" text-anchor="middle">Cart &amp; Checkout</text></g>
+      <g transform="translate(1545,548)"><rect width="280" height="42" rx="21" fill="#FFF7ED"/><text x="140" y="28" text-anchor="middle">Wishlist &amp; Compare</text></g>
+      <g transform="translate(1845,548)"><rect width="280" height="42" rx="21" fill="#ECFEFF"/><text x="140" y="28" text-anchor="middle">Currency &amp; Coupon</text></g>
+      <g transform="translate(2145,548)"><rect width="260" height="42" rx="21" fill="#FEF2F2"/><text x="130" y="28" text-anchor="middle">Address &amp; Contact</text></g>
+    </g>
+  </g>
+
+  <!-- Roadmap connectors -->
+  <g fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round">
+    <path d="M540 484H575"/><path d="M1005 484H1040"/><path d="M1470 484H1505"/>
+  </g>
+  <g fill="#94A3B8"><path d="M575 472l20 12-20 12z"/><path d="M1040 472l20 12-20 12z"/><path d="M1505 472l20 12-20 12z"/></g>
+
+  <!-- Architecture section -->
+  <text x="110" y="682" font-family="Segoe UI, Arial" font-size="38" font-weight="850" fill="#172554">SYSTEM ARCHITECTURE</text>
+  <text x="110" y="720" font-family="Segoe UI, Arial" font-size="22" fill="#64748B">Execution flow from test intent to browser automation</text>
+
+  <g transform="translate(110,760)">
+    <!-- chain -->
+    <g filter="url(#smallshadow)">
+      <rect width="310" height="145" rx="24" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="155" cy="48" r="30" fill="#EEF2FF"/><text x="155" y="61" text-anchor="middle" font-size="29">T</text>
+      <text x="155" y="112" text-anchor="middle" font-family="Segoe UI, Arial" font-size="24" font-weight="800" fill="#172554">TestNG Cases</text>
+    </g>
+    <path d="M310 72H390" stroke="#94A3B8" stroke-width="6"/><path d="M390 60l24 12-24 12z" fill="#94A3B8"/>
+
+    <g transform="translate(414,0)" filter="url(#smallshadow)">
+      <rect width="310" height="145" rx="24" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="155" cy="48" r="30" fill="#F3E8FF"/><text x="155" y="61" text-anchor="middle" font-size="29">P</text>
+      <text x="155" y="112" text-anchor="middle" font-family="Segoe UI, Arial" font-size="24" font-weight="800" fill="#172554">Page Objects</text>
+    </g>
+    <path d="M724 72H804" stroke="#94A3B8" stroke-width="6"/><path d="M804 60l24 12-24 12z" fill="#94A3B8"/>
+
+    <g transform="translate(828,0)" filter="url(#smallshadow)">
+      <rect width="310" height="145" rx="24" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="155" cy="48" r="30" fill="#CFFAFE"/><text x="155" y="61" text-anchor="middle" font-size="29">B</text>
+      <text x="155" y="112" text-anchor="middle" font-family="Segoe UI, Arial" font-size="24" font-weight="800" fill="#172554">Base Test</text>
+    </g>
+    <path d="M1138 72H1218" stroke="#94A3B8" stroke-width="6"/><path d="M1218 60l24 12-24 12z" fill="#94A3B8"/>
+
+    <g transform="translate(1242,0)" filter="url(#smallshadow)">
+      <rect width="310" height="145" rx="24" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="155" cy="48" r="30" fill="#DBEAFE"/><text x="155" y="61" text-anchor="middle" font-size="29">S</text>
+      <text x="155" y="112" text-anchor="middle" font-family="Segoe UI, Arial" font-size="24" font-weight="800" fill="#172554">Selenium</text>
+    </g>
+    <path d="M1552 72H1632" stroke="#94A3B8" stroke-width="6"/><path d="M1632 60l24 12-24 12z" fill="#94A3B8"/>
+
+    <g transform="translate(1656,0)" filter="url(#smallshadow)">
+      <rect width="684" height="145" rx="24" fill="#172554" stroke="#172554"/>
+      <circle cx="342" cy="48" r="30" fill="#FFFFFF"/><text x="342" y="61" text-anchor="middle" font-size="29" fill="#172554">🌐</text>
+      <text x="342" y="112" text-anchor="middle" font-family="Segoe UI, Arial" font-size="24" font-weight="800" fill="#FFFFFF">AwesomeQA Website</text>
+    </g>
+  </g>
+
+  <!-- Tech & delivery -->
+  <g transform="translate(110,940)">
+    <rect width="1150" height="300" rx="28" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#smallshadow)"/>
+    <text x="40" y="55" font-family="Segoe UI, Arial" font-size="29" font-weight="850" fill="#172554">TECH STACK &amp; DELIVERY</text>
+
+    <g transform="translate(40,90)">
+      <g><rect width="210" height="58" rx="29" fill="#EEF2FF"/><text x="105" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="800" fill="#4338CA">Java 25</text></g>
+      <g transform="translate(230,0)"><rect width="250" height="58" rx="29" fill="#EFF6FF"/><text x="125" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="800" fill="#1D4ED8">Selenium 4.54</text></g>
+      <g transform="translate(500,0)"><rect width="210" height="58" rx="29" fill="#F5F3FF"/><text x="105" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="800" fill="#6D28D9">TestNG 7.12</text></g>
+      <g transform="translate(730,0)"><rect width="180" height="58" rx="29" fill="#ECFEFF"/><text x="90" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="800" fill="#0E7490">Maven</text></g>
+      <g transform="translate(930,0)"><rect width="170" height="58" rx="29" fill="#FFF7ED"/><text x="85" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="800" fill="#C2410C">Allure</text></g>
+    </g>
+
+    <g transform="translate(40,170)">
+      <g><rect width="210" height="58" rx="29" fill="#ECFDF5"/><text x="105" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="800" fill="#15803D">Chrome</text></g>
+      <g transform="translate(230,0)"><rect width="210" height="58" rx="29" fill="#ECFDF5"/><text x="105" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="800" fill="#15803D">Edge</text></g>
+      <g transform="translate(460,0)"><rect width="210" height="58" rx="29" fill="#ECFDF5"/><text x="105" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="800" fill="#15803D">Firefox</text></g>
+      <g transform="translate(690,0)"><rect width="410" height="58" rx="29" fill="#F1F5F9"/><text x="205" y="38" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="800" fill="#475569">GitHub • Log4j2 • Selenium Manager</text></g>
+    </g>
+  </g>
+
+  <g transform="translate(1290,940)">
+    <rect width="1160" height="300" rx="28" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#smallshadow)"/>
+    <text x="40" y="55" font-family="Segoe UI, Arial" font-size="29" font-weight="850" fill="#172554">PROJECT OUTCOMES</text>
+
+    <g transform="translate(40,92)">
+      <g><circle cx="42" cy="42" r="42" fill="#DCFCE7"/><text x="42" y="55" text-anchor="middle" font-size="34" fill="#16A34A">✓</text><text x="105" y="33" font-family="Segoe UI, Arial" font-size="24" font-weight="800" fill="#334155">32 Test Cases</text><text x="105" y="64" font-family="Segoe UI, Arial" font-size="20" fill="#64748B">Default suite coverage</text></g>
+      <g transform="translate(560,0)"><circle cx="42" cy="42" r="42" fill="#DCFCE7"/><text x="42" y="55" text-anchor="middle" font-size="34" fill="#16A34A">✓</text><text x="105" y="33" font-family="Segoe UI, Arial" font-size="24" font-weight="800" fill="#334155">9 Smoke Cases</text><text x="105" y="64" font-family="Segoe UI, Arial" font-size="20" fill="#64748B">Fast confidence check</text></g>
+    </g>
+
+    <g transform="translate(40,190)">
+      <g><circle cx="42" cy="42" r="42" fill="#DCFCE7"/><text x="42" y="55" text-anchor="middle" font-size="34" fill="#16A34A">✓</text><text x="105" y="33" font-family="Segoe UI, Arial" font-size="24" font-weight="800" fill="#334155">Allure Report</text><text x="105" y="64" font-family="Segoe UI, Arial" font-size="20" fill="#64748B">Results &amp; evidence</text></g>
+      <g transform="translate(560,0)"><circle cx="42" cy="42" r="42" fill="#DCFCE7"/><text x="42" y="55" text-anchor="middle" font-size="34" fill="#16A34A">✓</text><text x="105" y="33" font-family="Segoe UI, Arial" font-size="24" font-weight="800" fill="#334155">Logs &amp; Screenshots</text><text x="105" y="64" font-family="Segoe UI, Arial" font-size="20" fill="#64748B">Failure visibility</text></g>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="1280" y="1365" text-anchor="middle" font-family="Segoe UI, Arial" font-size="20" font-weight="700" fill="#94A3B8">AUTOMATION FRAMEWORK • VISIBLE &amp; HEADLESS EXECUTION • CROSS-BROWSER VALIDATION</text>
+</svg>
+
