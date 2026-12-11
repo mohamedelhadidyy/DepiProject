@@ -3,6 +3,7 @@ package com.awesomeqa.core;
 import com.awesomeqa.config.ConfigReader;
 import com.awesomeqa.data.TestData;
 import com.awesomeqa.pages.account.RegisterPage;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.TakesScreenshot;
@@ -83,6 +84,10 @@ public abstract class BaseTest {
         }
 
         driver.manage().window().maximize();
+        if (headless) {
+            // headless Chrome starts at 800x600, where the theme hides some header text
+            driver.manage().window().setSize(new Dimension(1920, 1080));
+        }
         driver.manage().timeouts().implicitlyWait(Duration.ZERO);
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(
                 Long.parseLong(ConfigReader.get("timeout", "45"))));

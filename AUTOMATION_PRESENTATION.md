@@ -10,7 +10,7 @@ color: #1F2937
 # AwesomeQA Test Automation
 ## Selenium 4 + TestNG Framework
 
-**Presentation:** Automated E-Commerce Testing  
+**Project:** Automated E-Commerce Testing  
 **Website:** https://awesomeqa.com/ui/
 
 ---
@@ -18,9 +18,9 @@ color: #1F2937
 # 1. Project Objective
 
 - Automate 32 e-commerce test cases
-- Validate core customer journeys
-- Provide reusable and maintainable test automation
-- Generate readable logs, reports, and screenshots
+- Validate the main customer journeys
+- Keep the code reusable and easy to maintain
+- Capture a screenshot for every failed test
 - Support Chrome, Edge, and Firefox
 
 ---
@@ -35,7 +35,7 @@ Main areas covered:
 
 - Account registration and login
 - Search and navigation
-- Products and wishlist
+- Products, wish list, and compare
 - Shopping cart and checkout
 - Address book and contact form
 
@@ -45,13 +45,15 @@ Main areas covered:
 
 | Component | Technology |
 |---|---|
-| Programming | Java 25 |
-| Browser Automation | Selenium WebDriver 4.54 |
-| Test Framework | TestNG 7.12 |
+| Programming | Java 17 |
+| Browser Automation | Selenium WebDriver 4.54.0 |
+| Test Framework | TestNG 7.12.0 |
 | Build Tool | Maven |
-| Reporting | Allure 3.2 |
-| Logging | Log4j2 |
+| Test Runner | Maven Surefire 3.5.6 |
 | Browsers | Chrome, Edge, Firefox |
+
+The suite uses only Selenium, TestNG, and Surefire. There is no Allure, no Log4j, and no custom
+listener: TestNG's own reports, plus failure screenshots, are the test evidence.
 
 ---
 
@@ -75,26 +77,42 @@ The framework separates test logic, page interactions, configuration, and browse
 
 # 5. Page Object Model
 
-- Each web page has a dedicated Java class
+- One Java class per page or shared component
 - Tests call readable business methods
 - Selenium locators stay inside page classes
-- Assertions remain visible in test classes
-- UI changes require fewer test edits
+- Assertions stay in the test classes
+- A UI change is usually a one-file edit
 
-Example: `LoginPage.login()`, `CartPage.updateQuantity()`
+Example: `LoginPage.login()`, `CartPage.updateQuantity()`, `HeaderComponent.search()`
 
 ---
 
-# 6. Project Structure
+# 6. Page Objects (13 classes)
+
+```text
+pages/
+├── account/      AccountPage, AddressBookPage, LoginPage, RegisterPage
+├── cart/         CartPage
+├── catalog/      CategoryPage, ComparePage, ProductPage, WishlistPage
+├── common/       HeaderComponent, HomePage
+├── information/  ContactUsPage
+└── search/       SearchPage
+```
+
+`AccountPage` holds the small account screens (my account, forgot password, gift certificate) so the
+package stays readable. `HeaderComponent` stays separate because every page uses the header.
+
+---
+
+# 7. Project Structure
 
 ```text
 src/test/java/com/awesomeqa/
-├── config/       Configuration reader
-├── core/         Base classes and WebDriver factory
-├── data/         Test-data generation
+├── config/       ConfigReader
+├── core/         BasePage (helpers), BaseTest (driver, screenshot, skip)
+├── data/         TestData (unique users and addresses)
 ├── pages/        Page Object classes
-├── tests/        TestNG test cases
-└── utils/        Reports, screenshots, listeners
+└── tests/        One test class per test case
 
 src/test/resources/
 └── config.properties
@@ -102,53 +120,61 @@ src/test/resources/
 
 ---
 
-# 7. Test Coverage by Module
+# 8. Test Coverage by Module
 
 - Login and registration
 - Forgot password
 - Search
 - Category navigation
 - Product listing and sorting
-- Reviews and wishlist
+- Reviews and wish list
 - Product compare
-- Shopping cart and coupons
-- Gift certificates and currency
+- Shopping cart and coupon
+- Gift certificate and currency
 - Address book and contact form
 - Checkout scenario
 
 ---
 
-# 8. Test Suites
+# 9. One Class per Test Case
+
+- 32 test cases → 32 test classes
+- Class name = TC ID + short scenario, for example `TC_N02_LoginUnregisteredEmailTest`
+- `@Test(description = "TC_N02 - ...")` repeats the TC ID
+- Packages match the module: `tests/login`, `tests/cart`, ...
+- The code maps 1:1 to the `AwesomeQA_Test_Cases.xlsx` sheet
+
+---
+
+# 10. Test Suites
 
 | Suite | Cases | Purpose |
 |---|---:|---|
 | `testng.xml` | 32 | Default suite |
-| `testng-smoke.xml` | 9 | Quick happy-path validation |
-| `testng-all.xml` | 32 | Full defect-triage execution |
+| `testng-smoke.xml` | 9 | Quick happy-path check |
+| `testng-bugs.xml` | 5 | Known-defect triage only |
 
-Test suites control which cases run and in which order.
+TestNG suite files decide which cases run. No listener or custom runner is needed.
 
 ---
 
-# 9. Smoke Suite
+# 11. Smoke Suite
 
-The smoke suite provides a fast confidence check for essential flows:
+The smoke suite gives a fast confidence check:
 
 - Login
+- No-result search
 - Existing-product search
 - Currency switching
-- Price sorting
-- Items-per-page selection
-- Add to wishlist
-- Add two cart products
-- Add delivery address
-- Contact form
+- Add to wish list
+- Add two products to the cart
+- Logged-in category navigation
+
+Nine tests, about two minutes on the demo site.
 
 ---
 
-# 10. Browser Configuration
-
-Configuration file:
+# 12. Configuration
 
 `src/test/resources/config.properties`
 
@@ -159,165 +185,150 @@ headless=false
 timeout=45
 ```
 
-Set `headless=false` to watch the browser and `headless=true` for background execution.
+`ConfigReader` reads the file once, and a `-D` value from the command line wins over the file:
+
+```powershell
+mvn test "-Dbrowser=edge" "-Dheadless=true"
+```
 
 ---
 
-# 11. Supported Browser Execution
-
-Run tests in Chrome:
+# 13. Supported Browser Execution
 
 ```powershell
 mvn test "-Dbrowser=chrome"
-```
-
-Run tests in Edge:
-
-```powershell
 mvn test "-Dbrowser=edge"
-```
-
-Run tests in Firefox:
-
-```powershell
 mvn test "-Dbrowser=firefox"
 ```
 
-Selenium Manager resolves compatible drivers automatically.
+`BaseTest` picks the driver with a plain `if/else`, and Selenium Manager downloads the matching
+driver automatically. No driver setup on the machine.
 
 ---
 
-# 12. Running Individual Test Cases
+# 14. Running a Single Test
 
 In IntelliJ IDEA:
 
-1. Open a test Java class
-2. Select a test method
-3. Click the green Run button
-4. The browser opens because `headless=false`
-5. Selenium performs the test automatically
+1. Open a test class
+2. Click the green arrow next to the method
+3. The browser opens because `headless=false`
+4. Selenium performs the test automatically
 
-Example test method:
-
-`verifyValidAndInvalidLogin()`
+Example: `TC_02_CurrencyToggleTest.verifyCurrencyToggle()`
 
 ---
 
-# 13. Running the Complete Suite
+# 15. The Three Execution Modes
 
 ```powershell
-mvn test
-```
+# Default: all 32 cases, known defects skipped
+mvn clean test
 
-Run only smoke tests:
+# Full: known-defect tests really execute
+mvn clean test -Pfull
 
-```powershell
+# Bugs only: just the known-defect group
+mvn clean test -Pbugs
+
+# Smoke subset (9 cases)
 mvn test "-DsuiteXmlFile=testng-smoke.xml"
 ```
 
-Run visible browser mode explicitly:
-
-```powershell
-mvn test "-Dheadless=false"
-```
+| Mode | Run | Pass | Fail | Skip |
+|---|---:|---:|---:|---:|
+| Default | 32 | 26 | 0 | 6 |
+| Full | 32 | 27 | 4 | 1 |
+| Bugs only | 5 | 1 | 4 | 0 |
+| Smoke | 9 | 9 | 0 | 0 |
 
 ---
 
-# 14. Reusable Test Setup
+# 16. Reusable Test Setup
 
-`BaseTest` provides shared setup and teardown:
+`BaseTest` provides the shared setup and teardown:
 
-- Initialize WebDriver
-- Open the application
-- Register or log in test users
-- Configure suite listeners
+- Create the WebDriver for the chosen browser
+- Set page-load timeout, implicit wait, and window size
+- Register a fresh customer when a test needs one
+- Take a screenshot on failure
 - Quit the browser safely
+- Skip known-defect tests unless they are enabled
 
-Tests inherit setup behavior instead of repeating browser code.
-
----
-
-# 15. Test Data Management
-
-The framework generates test data at runtime:
-
-- Unique email addresses
-- Random user names
-- Address values
-- Repeatable product scenarios
-
-This helps prevent conflicts between test executions and avoids dependence on permanent test accounts.
+Tests inherit this behaviour instead of repeating browser code.
 
 ---
 
-# 16. Synchronization Strategy
+# 17. Test Data Management
 
-The framework uses explicit Selenium waits.
+`TestData` generates data at runtime:
 
-Benefits:
+- Unique e-mail address per run (timestamp based)
+- Random first and last name
+- Address values for the address book
 
-- Waits for actual page conditions
-- Reduces flaky timing failures
-- Uses bounded timeout values
-- Handles dynamically loaded elements
-- Prevents fixed sleeps in most scenarios
+This avoids conflicts on the shared demo store and needs no permanent test accounts.
 
 ---
 
-# 17. Browser Stability Features
+# 18. Synchronization and Stability
 
-- Unique temporary browser profiles
+Synchronization:
+
+- Explicit `WebDriverWait` for visible and clickable elements
+- No fixed `Thread.sleep` in page actions
+- URL and text waits for navigation and alerts
+
+Stability:
+
 - `EAGER` page-load strategy
-- Increased Selenium wait timeout
-- Browser-specific options
-- Stealth settings for Cloudflare-sensitive website behavior
-- Bounded WebDriver teardown
+- Desktop viewport in headless runs, so responsive header text stays visible
+- Retry navigation once, because the site sometimes shows a bot check first
+- CDP script hides `navigator.webdriver`
+- Selectors scoped to `#content` where the theme repeats markup
 
 ---
 
-# 18. Reporting and Evidence
+# 19. Reporting and Evidence
 
-All test artifacts are stored in:
+| Path | Contents |
+|---|---|
+| `target/surefire-reports/` | TestNG / Surefire HTML and XML reports |
+| `screenshots/` | One PNG per failed test, named after the method |
 
-`test-output/`
-
-Includes:
-
-- Allure raw results
-- Static Allure report
-- Surefire reports
-- Execution logs
-- Screenshot attachments for failures
+There is no external report tool. TestNG's report plus the screenshot is the evidence for each run.
 
 ---
 
-# 19. Defect and Manual Case Handling
+# 20. Defect and Manual Case Handling
 
-Known defect cases are clearly marked with defect IDs.
+Known defects are marked with a defect ID:
 
-Example:
+- `BUG-001` — wildcard search behaviour (`TC_N05`)
+- `BUG-002` — out-of-stock product (`TC_N04`)
+- `BUG-003` — negative cart quantity (`TC_N06`)
+- `BUG-005` — cart update and removal (`TC_04`)
+- `BUG-006` — category count mismatch (`TC_N14`)
 
-- `BUG-001` — wildcard search behavior
-- `BUG-002` — out-of-stock product
-- `BUG-003` — negative cart quantity
-- `BUG-005` — cart update/removal behavior
-- `BUG-006` — category count mismatch
+`BaseTest.skipKnownDefect("BUG-00x")` throws `SkipException` in the default run. With
+`-DrunKnownDefects=true` (`-Pfull`, `-Pbugs`) the same test body executes and fails while the bug exists.
+Assertions are never relaxed to hide a defect.
 
-The default suite reports these cases as skipped. The full suite can execute them for triage.
+`TC_03` (checkout) throws its own `SkipException` and is reported as a manual case.
 
 ---
 
-# 20. Demo and Conclusion
+# 21. Demo and Conclusion
 
 ### Demonstration
 
-1. Run one test method visibly
-2. Watch the browser navigate and interact
-3. Observe pass/fail status
-4. Open Allure reporting
-5. Review logs and screenshots
+1. Run one test method visibly and watch the browser
+2. Run the smoke suite for a fast green result
+3. Run `-Pbugs` to show the documented defects failing
+4. Open `target/surefire-reports`
+5. Show a failure screenshot in `screenshots/`
 
 ### Conclusion
 
-A reusable Selenium + TestNG framework for visible, maintainable, and reportable browser automation.
-
+A small Selenium + TestNG framework that maps one test class to each test case, runs in three
+modes, and keeps known defects visible instead of hiding them.
