@@ -1,11 +1,5 @@
 package com.awesomeqa.tests.currency;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import com.awesomeqa.core.BasePage;
 import com.awesomeqa.core.BaseTest;
 import com.awesomeqa.pages.common.HeaderComponent;
@@ -16,18 +10,11 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertNotEquals;
 import static org.testng.Assert.assertTrue;
 
-@Epic("AwesomeQA eCommerce")
-@Feature("Currency")
 public class TC_02_CurrencyToggleTest extends BaseTest {
 
     private static final String PRODUCT = "MacBook";
 
     @Test(groups = {"regression"}, description = "TC_02 - Verify currency toggle between US Dollar and Euro")
-    @Description("Reads a featured product price in the default US Dollar currency, switches to Euro, verifies "
-            + "that the symbol and the converted amount change, then switches back to US Dollar and verifies "
-            + "that the original symbol and amount are restored without breaking the page.")
-    @Severity(SeverityLevel.NORMAL)
-    @Story("Currency switch (USD / Euro)")
     public void verifyCurrencyToggle() {
         HomePage homePage = new HomePage().open();
         HeaderComponent header = homePage.header();

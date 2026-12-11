@@ -5,8 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class SearchPage extends BasePage {
 
@@ -43,11 +43,14 @@ public class SearchPage extends BasePage {
     }
 
     public List<String> productNames() {
-        return findAll(productNames).stream()
-                .map(WebElement::getText)
-                .map(String::trim)
-                .filter(value -> !value.isEmpty())
-                .collect(Collectors.toList());
+        List<String> names = new ArrayList<>();
+        for (WebElement element : findAll(productNames)) {
+            String name = element.getText().trim();
+            if (!name.isEmpty()) {
+                names.add(name);
+            }
+        }
+        return names;
     }
 
     public int resultCount() {
@@ -55,7 +58,12 @@ public class SearchPage extends BasePage {
     }
 
     public boolean hasProduct(String name) {
-        return productNames().stream().anyMatch(product -> product.equalsIgnoreCase(name));
+        for (String product : productNames()) {
+            if (product.equalsIgnoreCase(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public String noResultMessage() {

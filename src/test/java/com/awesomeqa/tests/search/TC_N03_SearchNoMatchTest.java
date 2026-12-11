@@ -1,11 +1,5 @@
 package com.awesomeqa.tests.search;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import com.awesomeqa.core.BaseTest;
 import com.awesomeqa.pages.common.HeaderComponent;
 import com.awesomeqa.pages.common.HomePage;
@@ -16,15 +10,9 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 
-@Epic("AwesomeQA eCommerce")
-@Feature("Search")
 public class TC_N03_SearchNoMatchTest extends BaseTest {
 
-    @Test(groups = {"smoke"}, description = "TC-N03 - Search for a term with no match (zzzz)")
-    @Description("Searches for a term that does not exist and verifies that no products are listed, "
-            + "the no-result message is displayed and the page does not crash.")
-    @Severity(SeverityLevel.NORMAL)
-    @Story("No-result search")
+    @Test(groups = {"smoke"}, description = "TC_N03 - Search for a term with no match (zzzz)")
     public void verifyNoResultSearch() {
         new HomePage().open();
         new HeaderComponent().search("zzzz");

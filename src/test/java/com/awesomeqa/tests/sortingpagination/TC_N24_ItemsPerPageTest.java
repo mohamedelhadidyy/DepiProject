@@ -1,11 +1,5 @@
 package com.awesomeqa.tests.sortingpagination;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import com.awesomeqa.core.BaseTest;
 import com.awesomeqa.pages.catalog.CategoryPage;
 import org.testng.annotations.Test;
@@ -15,15 +9,9 @@ import java.util.List;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
-@Epic("AwesomeQA eCommerce")
-@Feature("Sorting and Pagination")
 public class TC_N24_ItemsPerPageTest extends BaseTest {
 
-    @Test(groups = {"regression"}, description = "TC-N24 - Change 'Show' items per page on a category listing")
-    @Description("Changes the Show dropdown on the Desktops listing and verifies that the number of product "
-            + "cards never exceeds the selected page size and the overall total remains unchanged.")
-    @Severity(SeverityLevel.MINOR)
-    @Story("Items per page")
+    @Test(groups = {"regression"}, description = "TC_N24 - Change 'Show' items per page on a category listing")
     public void verifyItemsPerPage() {
         CategoryPage page = new CategoryPage().open("20");
 

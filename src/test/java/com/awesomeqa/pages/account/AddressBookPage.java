@@ -40,19 +40,20 @@ public class AddressBookPage extends BasePage {
         return this;
     }
 
-    /**
-     * The country select disables itself while its change handler loads the matching zones, so the native
-     * Select helper would throw. Set the value with JavaScript, fire the change event and wait for the
-     * request to finish before touching the zone select.
-     */
     private void selectCountry(String countryName) {
         WebElement countrySelect = visible(country);
-        String value = new Select(countrySelect).getOptions().stream()
-                .filter(option -> option.getText().trim().equals(countryName))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Country not found: " + countryName))
-                .getAttribute("value");
+        String value = null;
+        for (WebElement option : new Select(countrySelect).getOptions()) {
+            if (option.getText().trim().equals(countryName)) {
+                value = option.getAttribute("value");
+                break;
+            }
+        }
+        if (value == null) {
+            throw new IllegalArgumentException("Country not found: " + countryName);
+        }
 
+        // the country select reloads the zones with JavaScript, so set the value and fire the change event
         executeScript("var select = arguments[0];"
                 + "select.value = arguments[1];"
                 + "select.dispatchEvent(new Event('change', {bubbles: true}));", countrySelect, value);
@@ -69,9 +70,5 @@ public class AddressBookPage extends BasePage {
 
     public String addressText() {
         return contentText();
-    }
-
-    public int validationErrorCount() {
-        return errorCount();
     }
 }

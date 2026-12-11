@@ -6,17 +6,17 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 public class CategoryPage extends BasePage {
 
     private static final Pattern SHOWING_TOTAL = Pattern.compile("of\\s+([0-9,]+)");
     private static final Pattern PARENTHETICAL_COUNT = Pattern.compile("\\((\\d+)\\)");
 
-    // This theme renders category titles as h2, while other pages use h1.
+    // this theme renders category titles as h2, other pages use h1
     private final By heading = By.cssSelector("#content h1, #content h2");
     private final By breadcrumb = By.cssSelector(".breadcrumb li");
     private final By productCards = By.cssSelector(".product-thumb");
@@ -37,19 +37,25 @@ public class CategoryPage extends BasePage {
     }
 
     public List<String> breadcrumbTexts() {
-        return findAll(breadcrumb).stream()
-                .map(WebElement::getText)
-                .map(String::trim)
-                .filter(value -> !value.isEmpty())
-                .collect(Collectors.toList());
+        List<String> values = new ArrayList<>();
+        for (WebElement element : findAll(breadcrumb)) {
+            String value = element.getText().trim();
+            if (!value.isEmpty()) {
+                values.add(value);
+            }
+        }
+        return values;
     }
 
     public List<String> productNames() {
-        return findAll(productNames).stream()
-                .map(WebElement::getText)
-                .map(String::trim)
-                .filter(value -> !value.isEmpty())
-                .collect(Collectors.toList());
+        List<String> names = new ArrayList<>();
+        for (WebElement element : findAll(productNames)) {
+            String name = element.getText().trim();
+            if (!name.isEmpty()) {
+                names.add(name);
+            }
+        }
+        return names;
     }
 
     public int productCount() {
@@ -64,32 +70,32 @@ public class CategoryPage extends BasePage {
         return contentText().contains("There are no products to list in this category.");
     }
 
-    /**
-     * Some parent categories (for example Components) only list their sub-categories and therefore have
-     * neither product cards nor the standard empty-category message.
-     */
     public boolean hasSubCategories() {
-        return findAll(subCategoryLinks).stream().anyMatch(WebElement::isDisplayed);
-    }
-
-    private List<String> priceTexts() {
-        return findAll(prices).stream()
-                .map(WebElement::getText)
-                .map(String::trim)
-                .collect(Collectors.toList());
+        // parent categories such as Components only list their sub-categories
+        for (WebElement link : findAll(subCategoryLinks)) {
+            if (link.isDisplayed()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public List<Double> priceValues() {
-        return priceTexts().stream().map(BasePage::parseMoney).collect(Collectors.toList());
+        List<Double> values = new ArrayList<>();
+        for (WebElement element : findAll(prices)) {
+            values.add(parseMoney(element.getText().trim()));
+        }
+        return values;
     }
 
     private String showingText() {
-        return findAll(By.cssSelector("#content .text-right")).stream()
-                .map(WebElement::getText)
-                .map(String::trim)
-                .filter(value -> value.startsWith("Showing"))
-                .findFirst()
-                .orElse("");
+        for (WebElement element : findAll(By.cssSelector("#content .text-right"))) {
+            String value = element.getText().trim();
+            if (value.startsWith("Showing")) {
+                return value;
+            }
+        }
+        return "";
     }
 
     public int showingTotal() {
@@ -101,13 +107,17 @@ public class CategoryPage extends BasePage {
     }
 
     public int sidebarCategoryCount(String categoryName) {
-        String label = findAll(By.cssSelector("#column-left .list-group a")).stream()
-                .map(WebElement::getText)
-                .map(String::trim)
-                .filter(value -> value.startsWith(categoryName))
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException(
-                        "Category '" + categoryName + "' was not found in the left sidebar"));
+        String label = "";
+        for (WebElement link : findAll(By.cssSelector("#column-left .list-group a"))) {
+            String value = link.getText().trim();
+            if (value.startsWith(categoryName)) {
+                label = value;
+                break;
+            }
+        }
+        if (label.isEmpty()) {
+            throw new IllegalStateException("Category '" + categoryName + "' was not found in the left sidebar");
+        }
         Matcher matcher = PARENTHETICAL_COUNT.matcher(label);
         if (!matcher.find()) {
             throw new IllegalStateException("No product count found in sidebar label: " + label);
@@ -125,11 +135,6 @@ public class CategoryPage extends BasePage {
         return this;
     }
 
-    /**
-     * The OpenCart sort and page-size selects navigate to the URL stored in the selected option. Driving the
-     * browser straight to that URL is more reliable than relying on the native change event, which can fire
-     * while the element is being re-rendered.
-     */
     private void selectAndNavigate(By locator, String visibleText) {
         WebElement select = visible(locator);
         String optionUrl = (String) executeScript(
@@ -173,10 +178,6 @@ public class CategoryPage extends BasePage {
         return clickCardButton(productName, "button[onclick*='compare.add']");
     }
 
-    /**
-     * The card action buttons sit under the product-name heading for part of the card, so a native click can
-     * be intercepted. A JavaScript click dispatches the same onclick handler without depending on hit-testing.
-     */
     private CategoryPage clickCardButton(String productName, String selector) {
         executeScript("arguments[0].click();",
                 visible(card(productName)).findElement(By.cssSelector(selector)));

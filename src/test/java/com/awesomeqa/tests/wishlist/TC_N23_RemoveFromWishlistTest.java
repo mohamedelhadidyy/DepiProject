@@ -1,11 +1,5 @@
 package com.awesomeqa.tests.wishlist;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import com.awesomeqa.core.BaseTest;
 import com.awesomeqa.pages.catalog.CategoryPage;
 import com.awesomeqa.pages.catalog.WishlistPage;
@@ -16,15 +10,9 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 
-@Epic("AwesomeQA eCommerce")
-@Feature("Wishlist")
 public class TC_N23_RemoveFromWishlistTest extends BaseTest {
 
-    @Test(groups = {"regression"}, description = "TC-N23 - Remove a product from the Wish List")
-    @Description("Adds a product to the Wish List, removes it from the Wish List page and verifies the success "
-            + "message, the remaining list and the header counter.")
-    @Severity(SeverityLevel.NORMAL)
-    @Story("Remove from Wish List")
+    @Test(groups = {"regression"}, description = "TC_N23 - Remove a product from the Wish List")
     public void verifyRemoveFromWishlist() {
         registerNewUser();
         CategoryPage desktops = new CategoryPage().open("20");

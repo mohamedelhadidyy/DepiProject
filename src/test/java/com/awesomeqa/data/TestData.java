@@ -9,7 +9,41 @@ public final class TestData {
     private TestData() {
     }
 
-    public record User(String firstName, String lastName, String email, String telephone, String password) {
+    public static class User {
+
+        private final String firstName;
+        private final String lastName;
+        private final String email;
+        private final String telephone;
+        private final String password;
+
+        public User(String firstName, String lastName, String email, String telephone, String password) {
+            this.firstName = firstName;
+            this.lastName = lastName;
+            this.email = email;
+            this.telephone = telephone;
+            this.password = password;
+        }
+
+        public String getFirstName() {
+            return firstName;
+        }
+
+        public String getLastName() {
+            return lastName;
+        }
+
+        public String getEmail() {
+            return email;
+        }
+
+        public String getTelephone() {
+            return telephone;
+        }
+
+        public String getPassword() {
+            return password;
+        }
     }
 
     public static User newUser() {

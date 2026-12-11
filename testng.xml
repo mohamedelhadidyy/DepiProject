@@ -2,12 +2,6 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="AwesomeQA Default Suite">
 
-    <listeners>
-        <listener class-name="com.awesomeqa.utils.TestListener"/>
-        <!-- Documented defects are reported as skipped with their BUG-ID instead of being hidden. -->
-        <listener class-name="com.awesomeqa.utils.KnownDefectSkipListener"/>
-    </listeners>
-
     <test name="AwesomeQA Automated Tests">
         <groups>
             <define name="smoke"/>

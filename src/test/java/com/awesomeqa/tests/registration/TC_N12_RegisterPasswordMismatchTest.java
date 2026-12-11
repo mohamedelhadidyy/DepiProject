@@ -1,11 +1,5 @@
 package com.awesomeqa.tests.registration;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import com.awesomeqa.core.BaseTest;
 import com.awesomeqa.data.TestData;
 import com.awesomeqa.pages.account.RegisterPage;
@@ -13,15 +7,9 @@ import org.testng.annotations.Test;
 
 import static org.testng.Assert.assertTrue;
 
-@Epic("AwesomeQA eCommerce")
-@Feature("Registration")
 public class TC_N12_RegisterPasswordMismatchTest extends BaseTest {
 
-    @Test(groups = {"regression"}, description = "TC-N12 - Register with mismatched Password and Password Confirm")
-    @Description("Fills the Register form with valid data but supplies a different confirmation password. "
-            + "Verifies that the account is not created and the confirmation-mismatch error is displayed.")
-    @Severity(SeverityLevel.NORMAL)
-    @Story("Password confirmation mismatch")
+    @Test(groups = {"regression"}, description = "TC_N12 - Register with mismatched Password and Password Confirm")
     public void verifyPasswordConfirmationMismatch() {
         TestData.User candidate = TestData.newUser();
 

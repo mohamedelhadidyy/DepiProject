@@ -1,11 +1,5 @@
 package com.awesomeqa.tests.contactus;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import com.awesomeqa.core.BaseTest;
 import com.awesomeqa.pages.information.ContactUsPage;
 import org.testng.annotations.Test;
@@ -14,16 +8,9 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 
-@Epic("AwesomeQA eCommerce")
-@Feature("Contact Us")
 public class TC_07_ContactUsTest extends BaseTest {
 
     @Test(groups = {"regression"}, description = "TC_07 - Submit a customer inquiry via the Contact Us form")
-    @Description("Submits a valid enquiry and verifies the confirmation message, then reopens the form and "
-            + "submits an invalid e-mail with a very short enquiry and verifies that validation errors are "
-            + "shown and the enquiry is not sent.")
-    @Severity(SeverityLevel.NORMAL)
-    @Story("Submit enquiry form")
     public void verifyContactUsForm() {
         ContactUsPage page = new ContactUsPage().open();
         page.submit("QA Tester", "qa.tester@example.com",

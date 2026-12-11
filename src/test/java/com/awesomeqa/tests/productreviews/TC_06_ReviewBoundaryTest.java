@@ -1,11 +1,5 @@
 package com.awesomeqa.tests.productreviews;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import com.awesomeqa.core.BaseTest;
 import com.awesomeqa.pages.catalog.ProductPage;
 import org.testng.annotations.Test;
@@ -13,18 +7,12 @@ import org.testng.annotations.Test;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
-@Epic("AwesomeQA eCommerce")
-@Feature("Product Reviews")
 public class TC_06_ReviewBoundaryTest extends BaseTest {
 
     private static final String WARNING = "Review Text must be between 25 and 1000 characters";
     private static final String SUCCESS = "Thank you for your review";
 
     @Test(groups = {"regression"}, description = "TC_06 - Submit Product Review with boundary length validation")
-    @Description("Submits reviews below the minimum, exactly at the minimum, exactly at the maximum and above "
-            + "the maximum length and verifies the validation and success messages at each boundary.")
-    @Severity(SeverityLevel.NORMAL)
-    @Story("Review length boundary validation")
     public void verifyReviewLengthBoundaries() {
         registerNewUser();
         ProductPage productPage = new ProductPage().open("44");

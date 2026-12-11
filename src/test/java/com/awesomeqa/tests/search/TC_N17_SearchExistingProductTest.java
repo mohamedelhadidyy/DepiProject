@@ -1,11 +1,5 @@
 package com.awesomeqa.tests.search;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import com.awesomeqa.core.BaseTest;
 import com.awesomeqa.pages.common.HeaderComponent;
 import com.awesomeqa.pages.common.HomePage;
@@ -15,15 +9,9 @@ import org.testng.annotations.Test;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 
-@Epic("AwesomeQA eCommerce")
-@Feature("Search")
 public class TC_N17_SearchExistingProductTest extends BaseTest {
 
-    @Test(groups = {"smoke"}, description = "TC-N17 - Logged-in user searches for an existing product by name (iMac)")
-    @Description("Registers and keeps a customer signed in, searches for iMac from the header and verifies "
-            + "that the results page lists iMac with no server error.")
-    @Severity(SeverityLevel.CRITICAL)
-    @Story("Search by product name (positive)")
+    @Test(groups = {"smoke"}, description = "TC_N17 - Logged-in user searches for an existing product by name (iMac)")
     public void verifyExistingProductSearch() {
         registerNewUser();
         HomePage homePage = new HomePage().open();

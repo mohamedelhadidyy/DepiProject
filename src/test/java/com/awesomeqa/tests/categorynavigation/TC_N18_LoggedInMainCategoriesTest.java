@@ -1,11 +1,5 @@
 package com.awesomeqa.tests.categorynavigation;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import com.awesomeqa.core.BaseTest;
 import com.awesomeqa.pages.catalog.CategoryPage;
 import com.awesomeqa.pages.common.HeaderComponent;
@@ -16,18 +10,12 @@ import java.util.List;
 
 import static org.testng.Assert.assertTrue;
 
-@Epic("AwesomeQA eCommerce")
-@Feature("Category Navigation")
 public class TC_N18_LoggedInMainCategoriesTest extends BaseTest {
 
     private static final List<String> MAIN_CATEGORIES = List.of(
             "Desktops", "Laptops & Notebooks", "Components", "MP3 Players");
 
-    @Test(groups = {"regression"}, description = "TC-N18 - Logged-in user opens different main categories from the top menu")
-    @Description("Registers and keeps a customer signed in, then opens each top-menu main category and verifies "
-            + "the heading, breadcrumb, product content and that the session survives the navigation.")
-    @Severity(SeverityLevel.NORMAL)
-    @Story("Top menu main categories")
+    @Test(groups = {"regression"}, description = "TC_N18 - Logged-in user opens different main categories from the top menu")
     public void verifyMainCategoriesForLoggedInUser() {
         registerNewUser();
         HomePage homePage = new HomePage().open();

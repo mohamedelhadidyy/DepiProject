@@ -3,8 +3,6 @@ package com.awesomeqa.core;
 import com.awesomeqa.config.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -21,72 +19,34 @@ public abstract class BasePage {
 
     private static final Pattern MONEY = Pattern.compile("([0-9][0-9,]*\\.[0-9]{2})");
 
-    /** Shared by the login, registration, forgotten-password and contact pages. */
     protected static final By EMAIL_INPUT = By.id("input-email");
-    /** Shared by the registration, forgotten-password, gift-certificate and address-book forms. */
     protected static final By CONTINUE_BUTTON = By.cssSelector("input[type='submit'][value='Continue']");
 
     protected final WebDriver driver;
     protected final WebDriverWait wait;
 
     protected BasePage() {
-        this.driver = DriverFactory.get();
-        long timeout = Long.parseLong(ConfigReader.get("timeout", "20"));
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
+        driver = BaseTest.getDriver();
+        wait = new WebDriverWait(driver, Duration.ofSeconds(
+                Long.parseLong(ConfigReader.get("timeout", "20"))));
     }
 
     protected void navigate(String route) {
         navigateAbsolute(ConfigReader.get("baseUrl") + route);
     }
 
-    /**
-     * Navigates to an absolute URL, retrying once because awesomeqa.com occasionally serves a Cloudflare
-     * challenge instead of the requested page.
-     */
     protected void navigateAbsolute(String url) {
-        TimeoutException lastFailure = null;
-
+        // retry once because the site sometimes shows a Cloudflare check instead of the page
         for (int attempt = 1; attempt <= 2; attempt++) {
             try {
                 driver.get(url);
-                // The real page always contains #content; the Cloudflare interstitial does not. Waiting for
-                // it gives the challenge time to resolve before the page object starts looking for fields.
                 wait.until(ExpectedConditions.presenceOfElementLocated(By.id("content")));
-                waitForBrowserCheck();
                 return;
             } catch (TimeoutException exception) {
-                lastFailure = exception;
-                try {
-                    driver.navigate().refresh();
-                } catch (Exception ignored) {
-                    // Retry with a fresh request below.
+                if (attempt == 2) {
+                    throw exception;
                 }
             }
-        }
-
-        throw lastFailure;
-    }
-
-    /**
-     * awesomeqa.com occasionally serves a Cloudflare "Checking your browser" interstitial before the real
-     * page. Wait for it to disappear so that element waits do not race the challenge.
-     */
-    private void waitForBrowserCheck() {
-        try {
-            new WebDriverWait(driver, Duration.ofSeconds(15)).until(driver -> {
-                try {
-                    String title = driver.getTitle();
-                    if (title == null || title.contains("Just a moment") || title.contains("Attention Required")) {
-                        return false;
-                    }
-                    String body = driver.findElement(By.tagName("body")).getText();
-                    return !body.contains("Checking your browser");
-                } catch (NoSuchElementException | StaleElementReferenceException exception) {
-                    return false;
-                }
-            });
-        } catch (TimeoutException ignored) {
-            // Continue so that the real assertion reports the actual page state.
         }
     }
 
@@ -94,12 +54,8 @@ public abstract class BasePage {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
-    private WebElement clickable(By locator) {
-        return wait.until(ExpectedConditions.elementToBeClickable(locator));
-    }
-
     protected void click(By locator) {
-        clickable(locator).click();
+        wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
 
     protected void type(By locator, String value) {
@@ -112,9 +68,6 @@ public abstract class BasePage {
         return visible(locator).getText().trim();
     }
 
-    /**
-     * Finds all current matches without waiting. Useful when an empty result is a valid outcome.
-     */
     protected List<WebElement> findAll(By locator) {
         return driver.findElements(locator);
     }
@@ -139,46 +92,32 @@ public abstract class BasePage {
         wait.until(ExpectedConditions.textToBePresentInElementLocated(locator, fragment));
     }
 
-    /**
-     * Returns the trimmed text of the first match, or an empty string when the element is absent.
-     */
-    protected String optionalText(By locator) {
-        List<WebElement> elements = driver.findElements(locator);
-        return elements.isEmpty() ? "" : elements.getFirst().getText().trim();
-    }
-
-    public String successAlert() {
-        return optionalText(By.cssSelector(".alert-success"));
-    }
-
-    public String dangerAlert() {
-        return optionalText(By.cssSelector(".alert-danger"));
-    }
-
-    protected int errorCount() {
-        return driver.findElements(By.cssSelector(".text-danger")).size();
-    }
-
     public String contentText() {
         return text(By.id("content"));
     }
 
-    /**
-     * Selenium declares {@link WebDriver#getCurrentUrl()} as nullable; expose an empty string instead so
-     * callers can safely use string methods.
-     */
     public String currentUrl() {
-        String url = driver.getCurrentUrl();
-        return url == null ? "" : url;
+        return driver.getCurrentUrl() == null ? "" : driver.getCurrentUrl();
     }
 
     protected boolean currentUrlContains(String fragment) {
         return currentUrl().contains(fragment);
     }
 
-    /**
-     * Parses the first monetary amount (for example "$1,202.00" or "€1.00") from the supplied text.
-     */
+    public String successAlert() {
+        List<WebElement> alerts = findAll(By.cssSelector(".alert-success"));
+        return alerts.isEmpty() ? "" : alerts.get(0).getText().trim();
+    }
+
+    public String dangerAlert() {
+        List<WebElement> alerts = findAll(By.cssSelector(".alert-danger"));
+        return alerts.isEmpty() ? "" : alerts.get(0).getText().trim();
+    }
+
+    public int errorCount() {
+        return findAll(By.cssSelector(".text-danger")).size();
+    }
+
     public static double parseMoney(String text) {
         Matcher matcher = MONEY.matcher(text == null ? "" : text);
         if (!matcher.find()) {

@@ -53,7 +53,7 @@ public class HeaderComponent extends BasePage {
     }
 
     public boolean isLoggedIn() {
-        return !driver.findElements(logoutLink).isEmpty();
+        return !findAll(logoutLink).isEmpty();
     }
 
     public void goToWishlist() {

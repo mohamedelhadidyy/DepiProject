@@ -32,6 +32,6 @@ public class LoginPage extends BasePage {
     }
 
     public boolean isOnLoginPage() {
-        return currentUrl().contains("route=account/login");
+        return currentUrlContains("route=account/login");
     }
 }

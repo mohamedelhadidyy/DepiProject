@@ -7,8 +7,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class HomePage extends BasePage {
 
@@ -40,17 +40,18 @@ public class HomePage extends BasePage {
     public List<String> visibleSubMenuItems(String parent) {
         By locator = subMenuItems(parent);
         wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-        return findAll(locator).stream()
-                .filter(WebElement::isDisplayed)
-                .map(WebElement::getText)
-                .map(String::trim)
-                .filter(value -> !value.isEmpty())
-                .collect(Collectors.toList());
+        List<String> items = new ArrayList<>();
+        for (WebElement element : findAll(locator)) {
+            String itemText = element.getText().trim();
+            if (element.isDisplayed() && !itemText.isEmpty()) {
+                items.add(itemText);
+            }
+        }
+        return items;
     }
 
     public CategoryPage clickMainCategory(String name) {
-        // Top-level menu links carry Bootstrap's data-toggle="dropdown", which cancels the click. Navigate
-        // to the link target directly so the category page actually loads.
+        // top-level menu links carry data-toggle="dropdown", which cancels a normal click
         WebElement link = visible(By.xpath("//nav[@id='menu']//a[normalize-space()='" + name + "']"));
         navigateAbsolute(link.getAttribute("href"));
         return new CategoryPage();

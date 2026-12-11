@@ -1,11 +1,5 @@
 package com.awesomeqa.tests.shoppingcart;
 
-import io.qameta.allure.Description;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Severity;
-import io.qameta.allure.SeverityLevel;
-import io.qameta.allure.Story;
 import com.awesomeqa.core.BaseTest;
 import com.awesomeqa.pages.cart.CartPage;
 import com.awesomeqa.pages.catalog.ProductPage;
@@ -14,15 +8,9 @@ import org.testng.annotations.Test;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
-@Epic("AwesomeQA eCommerce")
-@Feature("Shopping Cart")
 public class TC_N19_AddTwoProductsTest extends BaseTest {
 
-    @Test(groups = {"smoke"}, description = "TC-N19 - Add two different in-stock products to the cart and verify totals")
-    @Description("Adds MacBook Air and Sony VAIO to the cart, then verifies that both products appear once "
-            + "with quantity 1, line totals equal unit price times quantity and the summary totals reconcile.")
-    @Severity(SeverityLevel.CRITICAL)
-    @Story("Add products and verify totals")
+    @Test(groups = {"smoke"}, description = "TC_N19 - Add two different in-stock products to the cart and verify totals")
     public void verifyTwoProductsAndTotals() {
         ProductPage firstProduct = new ProductPage().open("44");
         firstProduct.addToCart();

@@ -5,8 +5,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class WishlistPage extends BasePage {
 
@@ -24,16 +24,23 @@ public class WishlistPage extends BasePage {
     }
 
     public List<String> productNames() {
-        return findAll(productLinks).stream()
-                .map(WebElement::getText)
-                .map(String::trim)
-                .filter(value -> !value.isEmpty())
-                .distinct()
-                .collect(Collectors.toList());
+        List<String> names = new ArrayList<>();
+        for (WebElement element : findAll(productLinks)) {
+            String name = element.getText().trim();
+            if (!name.isEmpty() && !names.contains(name)) {
+                names.add(name);
+            }
+        }
+        return names;
     }
 
     public boolean contains(String productName) {
-        return productNames().stream().anyMatch(name -> name.equalsIgnoreCase(productName));
+        for (String name : productNames()) {
+            if (name.equalsIgnoreCase(productName)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean isEmpty() {
